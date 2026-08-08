@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-blue-deep: #0D2247;
+  --color-brand-blue-mid: #1A3F7A;
+  --color-brand-blue-bright: #2260B0;
+  --color-brand-blue-light: #4A80C4;
+  --color-brand-blue-pale: #D6E6F7;
+  --color-brand-green-sage: #5D8A5E;
+  --color-brand-green-light: #A8C8A9;
+  --color-brand-green-pale: #E8F4E8;
+  --color-brand-off-white: #F4F8FC;
+  --color-brand-slate: #3A5070;
+  --color-brand-text-dark: #0D1F35;
+  --color-brand-text-body: #2C4260;
+  --color-brand-text-muted: #6B88A8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-brand-text-body bg-white overflow-x-hidden antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-brand-text-dark;
+  }
+}
+
+@layer utilities {
+  .divider {
+    @apply w-11 h-[3px] rounded-sm bg-linear-to-r from-brand-blue-bright to-brand-green-sage my-4;
+  }
+  .section-padding {
+    @apply py-24;
+  }
+  .writing-mode-vertical {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+}
