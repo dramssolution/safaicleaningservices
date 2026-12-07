@@ -23,7 +23,7 @@ function safai_uses_frontend(): bool
     $page = get_queried_object();
     $services = get_page_by_path('services');
     return is_front_page()
-        || in_array($page->post_name, ['privacy-policy', 'terms-of-service', 'cookie-policy'], true)
+        || in_array($page->post_name, ['contact', 'privacy-policy', 'terms-of-service', 'cookie-policy'], true)
         || ($services && (int) $page->post_parent === $services->ID);
 }
 

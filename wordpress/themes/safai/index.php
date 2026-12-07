@@ -21,7 +21,7 @@ else :
     get_header();
 endif;
 ?>
-<?php safai_directory_links(); ?>
+<?php if ($use_frontend) { safai_directory_links(); } ?>
 <main id="content" class="shell page-content">
     <?php if (have_posts()) : ?>
         <?php while (have_posts()) : the_post(); ?>

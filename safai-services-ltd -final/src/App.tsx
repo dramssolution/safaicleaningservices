@@ -97,6 +97,10 @@ const wordpress: WordPressData | null = wpDataElement?.textContent
   : null;
 
 const fallbackLogo = 'https://lh3.googleusercontent.com/d/1oqrH_J7XjUrjcAS70wnbBB0Mt4dqjQSO';
+const quoteUrl = wordpress?.sitePages?.contact?.url;
+const servicesUrl = wordpress?.sitePages?.services?.url;
+const coverageUrl = wordpress?.sitePages?.coverage?.url;
+
 const siteLogo = wordpress?.logo || fallbackLogo;
 
 // --- Data ---
@@ -432,7 +436,7 @@ const Navbar = () => {
               <Phone className="w-4 h-4" />
               07821541835
             </a>
-            <NavLink href="#contact" className="hidden sm:inline-flex bg-brand-green-sage hover:bg-brand-green-sage/90 text-white px-6 py-2.5 rounded text-base font-bold uppercase tracking-widest transition-all hover:-translate-y-0.5 shadow-lg shadow-brand-green-sage/20">
+            <NavLink href={quoteUrl || '#contact'} className="hidden sm:inline-flex bg-brand-green-sage hover:bg-brand-green-sage/90 text-white px-6 py-2.5 rounded text-base font-bold uppercase tracking-widest transition-all hover:-translate-y-0.5 shadow-lg shadow-brand-green-sage/20">
               Free Quote
             </NavLink>
             <button 
@@ -512,7 +516,7 @@ const Navbar = () => {
                 </a>
                 <div className="flex flex-col sm:flex-row gap-3 w-full max-w-xs">
                   <NavLink 
-                    href="#contact" 
+                    href={quoteUrl || '#contact'}
                     className="w-full text-center bg-brand-green-sage text-white py-3.5 rounded-xl font-bold uppercase tracking-widest text-sm shadow-lg hover:bg-brand-green-sage/90 transition-all block"
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -637,7 +641,7 @@ const Hero = () => {
             </div>
             
             <div className="flex flex-wrap gap-4 mb-12">
-              <a href="#contact" className="bg-brand-blue-mid hover:bg-brand-blue-deep text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center gap-2 shadow-md group">
+              <a href={quoteUrl || '#contact'} className="bg-brand-blue-mid hover:bg-brand-blue-deep text-white px-8 py-4 rounded-lg font-semibold transition-all flex items-center gap-2 shadow-md group">
                 <Mail className="w-5 h-5" />
                 Get a Free Quote
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -895,7 +899,7 @@ const Services = () => {
                   <Link to={`/services/${svc.slug}`} className="inline-flex items-center gap-2 text-sm font-bold text-brand-blue-bright uppercase tracking-widest hover:gap-3 transition-all">
                     Learn More <ArrowRight className="w-4 h-4" />
                   </Link>
-                  <a href="#contact" className="inline-flex items-center gap-2 text-sm font-bold text-brand-green-sage uppercase tracking-widest hover:gap-3 transition-all">
+                  <a href={quoteUrl || '#contact'} className="inline-flex items-center gap-2 text-sm font-bold text-brand-green-sage uppercase tracking-widest hover:gap-3 transition-all">
                     Get Quote <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
@@ -906,7 +910,7 @@ const Services = () => {
 
         <div className="text-center mt-16">
           <p className="text-base text-brand-text-muted mb-6">Service scope is agreed before booking. Contact us for a tailored quote.</p>
-          <a href="#contact" className="bg-brand-blue-mid hover:bg-brand-blue-bright text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all shadow-xl">
+          <a href={quoteUrl || '#contact'} className="bg-brand-blue-mid hover:bg-brand-blue-bright text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all shadow-xl">
             Request Your Free Quote
           </a>
         </div>
@@ -1103,7 +1107,7 @@ const Areas = () => {
             </motion.div>
           ))}
           <motion.a 
-            href="#contact"
+            href={quoteUrl || '#contact'}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -1581,7 +1585,8 @@ const ContactForm = () => {
   );
 };
 
-const Contact = () => {
+const Contact = ({ standalone = false }: {standalone?: boolean}) => {
+  const Heading = standalone ? 'h1' : 'h2';
   const [mapEnabled, setMapEnabled] = useState(false);
   return (
     <section id="contact" className="py-24 bg-white">
@@ -1594,12 +1599,12 @@ const Contact = () => {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <span className="inline-block bg-brand-blue-pale text-brand-blue-bright text-base font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-6">Get In Touch</span>
-          <h2 className="text-4xl font-bold mb-4">Contact Safai Services</h2>
+          <Heading className="text-4xl font-bold mb-4">Contact Safai Services</Heading>
           <div className="divider mx-auto"></div>
           <p className="text-brand-text-muted">Reach out for a free, no-obligation quote. We respond promptly to all enquiries via phone, WhatsApp, or email.</p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-8 xl:gap-16 items-start">
           <div className="space-y-10">
             {[
               { label: 'Phone', value: '07821541835', href: 'tel:07821541835', icon: <Phone className="w-5 h-5 text-brand-blue-mid" /> },
@@ -1827,7 +1832,7 @@ const Footer = () => {
             <h5 className="text-brand-green-light text-base font-bold tracking-[0.2em] uppercase mb-8">Service Areas</h5>
             <ul className="space-y-4">
               {AREAS.slice(0, 7).map(a => (
-                <li key={a.name}><Link to="/#areas" className="text-white/40 hover:text-white/80 transition-colors text-base">{a.name}</Link></li>
+                <li key={a.name}><a href={coverageUrl || '/#areas'} className="text-white/40 hover:text-white/80 transition-colors text-base">{a.name}</a></li>
               ))}
             </ul>
           </motion.div>
@@ -1843,7 +1848,7 @@ const Footer = () => {
               <li><a href="tel:07821541835" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><Phone className="w-4 h-4" /> 07821541835</a></li>
               <li><a href="mailto:info@safaicleaningservices.co.uk" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><Mail className="w-4 h-4" /> info@safaicleaningservices.co.uk</a></li>
               <li><a href="https://maps.google.com/?q=128+City+Road+London+EC1V+2NX" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><MapPin className="w-4 h-4" /> 128 City Road, London, EC1V 2NX</a></li>
-              <li><Link to="/#contact" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><Calendar className="w-4 h-4" /> Get a Free Quote</Link></li>
+              <li><a href={quoteUrl || '/#contact'} className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><Calendar className="w-4 h-4" /> Get a Free Quote</a></li>
               <li><a href="https://wa.me/447821541835?text=Hello%20Safai%20Cleaning%20Services%20%F0%9F%91%8B%2C%0A%0AMy%20name%20is%20%5BYour%20Name%5D%2C%20and%20I%20have%20a%20specific%20service%20inquiry%20regarding%3A%20%5BSpecific%20Service%20Inquiry%20-%20e.g.%20Domestic%20Cleaning%2C%20Commercial%20Cleaning%2C%20Deep%20Clean%5D.%0A%0ACould%20you%20please%20provide%20more%20information%20on%20availability%20and%20a%20quote%3F%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><MessageSquare className="w-4 h-4" /> WhatsApp Us</a></li>
             </ul>
 
@@ -1906,9 +1911,9 @@ const ServiceDetail = () => {
             decoding="async"
           />
           <div className="relative z-20 text-center px-6 max-w-4xl mx-auto mt-16">
-            <Link to="/#services" className="inline-flex items-center gap-2 text-brand-blue-deep hover:text-brand-green-sage mb-6 text-sm sm:text-base font-bold uppercase tracking-widest transition-colors">
+            <a href={servicesUrl || '/#services'} className="inline-flex items-center gap-2 text-brand-blue-deep hover:text-brand-green-sage mb-6 text-sm sm:text-base font-bold uppercase tracking-widest transition-colors">
               <ArrowLeft className="w-4 h-4" /> Back to Services
-            </Link>
+            </a>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-brand-blue-deep mb-6 font-serif">{service.title}</h1>
             <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto">{service.description}</p>
           </div>
@@ -1956,9 +1961,9 @@ const ServiceDetail = () => {
                   Get a free, no-obligation quote for our {service.title} service today. Our team is ready to help.
                 </p>
                 <div className="space-y-4">
-                  <Link to="/#contact" className="block w-full bg-brand-green-sage hover:bg-brand-green-light text-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors">
+                  <a href={quoteUrl || '/#contact'} className="block w-full bg-brand-green-sage hover:bg-brand-green-light text-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors">
                     Request a Quote
-                  </Link>
+                  </a>
                   <a href={`https://wa.me/447821541835?text=${encodeURIComponent(`Hi Safai Services, I am interested in your ${service.title} service and would like to get a quote.`)}`} target="_blank" rel="noopener noreferrer" className="block w-full border border-white/20 hover:border-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors flex items-center justify-center gap-2">
                     <MessageSquare className="w-4 h-4" /> WhatsApp Us
                   </a>
@@ -2002,12 +2007,15 @@ const HomePage = () => {
       <main className="flex-grow">
         <Hero />
         <Ticker />
-        <Services />
-        <WhyUs />
-        <Process />
-        <Areas />
-
-        <About />
+        {wordpress ? (
+          <section aria-labelledby="home-services" className="container mx-auto px-6 py-16 text-center">
+            <h2 id="home-services" className="text-3xl md:text-4xl mb-5">Cleaning for homes and businesses</h2>
+            <p className="max-w-2xl mx-auto mb-7 text-brand-text-muted">Explore our cleaning services and find the right option for your property.</p>
+            <a href={servicesUrl || '/services/'} className="inline-flex items-center gap-2 rounded-lg bg-brand-blue-mid px-6 py-3 font-semibold text-white">
+              View cleaning services <ArrowRight className="w-4 h-4" />
+            </a>
+          </section>
+        ) : <><Services /><WhyUs /><Process /><Areas /><About /></>}
         
         {/* CTA Band */}
         <section className="bg-linear-to-br from-brand-blue-mid to-brand-blue-deep py-24 relative overflow-hidden text-center">
@@ -2023,7 +2031,7 @@ const HomePage = () => {
             <h2 className="text-white text-4xl font-bold mb-6">Book Your Free Quote Today</h2>
             <p className="text-white/70 max-w-xl mx-auto mb-10 text-lg">Request a quote and confirm the included work, price and availability with our team.</p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#contact" className="bg-white text-brand-blue-mid hover:bg-brand-blue-pale px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 shadow-xl">
+              <a href={quoteUrl || '#contact'} className="bg-white text-brand-blue-mid hover:bg-brand-blue-pale px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 shadow-xl">
                 <Mail className="w-5 h-5" />
                 Request a Quote
               </a>
@@ -2035,8 +2043,7 @@ const HomePage = () => {
           </motion.div>
         </section>
 
-        <Contact />
-        <FAQ />
+        {!wordpress && <><Contact /><FAQ /></>}
       </main>
       <Footer />
 
@@ -2367,6 +2374,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/services/:slug" element={<ServiceDetail />} />
+        {wordpress && (
+          <Route path="/contact" element={<><Navbar /><main className="pt-20"><Contact standalone /></main><Footer /></>} />
+        )}
         <Route path="/privacy-policy" element={<WordPressPolicy slug="privacy-policy" fallback={<PrivacyPolicy />} />} />
         <Route path="/terms-of-service" element={<WordPressPolicy slug="terms-of-service" fallback={<TermsOfService />} />} />
         <Route path="/cookie-policy" element={<WordPressPolicy slug="cookie-policy" fallback={<CookiePolicy />} />} />

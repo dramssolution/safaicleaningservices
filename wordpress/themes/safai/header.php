@@ -23,6 +23,6 @@
         <nav class="site-nav" aria-label="Main navigation">
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'depth' => 1]); ?>
         </nav>
-        <a class="safai-button" href="<?php echo esc_url(home_url('/#contact')); ?>">Get a quote</a>
+        <a class="safai-button" href="<?php echo esc_url(home_url('/contact/')); ?>">Get a quote</a>
     </div>
 </header>

@@ -194,7 +194,7 @@ if (get_stylesheet() !== 'safai' || !shortcode_exists('safai_enquiry')) {
 $data = json_decode(file_get_contents(__DIR__ . '/content.json'), true, flags: JSON_THROW_ON_ERROR);
 global $wp_rewrite;
 $wp_rewrite->set_permalink_structure('/%postname%/');
-$contact = home_url('/#contact');
+$contact = home_url('/contact/');
 $services_page = safai_import_page('services', 'Cleaning services', '');
 $cards = '';
 $service_links = [];
@@ -206,6 +206,14 @@ foreach ($data['services'] as $order => $service) {
         . safai_import_heading('What’s included') . safai_import_list($service['tasks'])
         . safai_import_paragraph(safai_import_link($contact, 'Request a quote'));
     $id = safai_import_page($service['slug'], $title, $details, $services_page, $order);
+    $service_content = get_post_field('post_content', $id);
+    $updated_service = str_replace('href="' . esc_url(home_url('/#contact')) . '"', 'href="' . esc_url($contact) . '"', $service_content);
+    if ($updated_service !== $service_content) {
+        $result = wp_update_post(wp_slash(['ID' => $id, 'post_content' => $updated_service]), true);
+        if (is_wp_error($result)) {
+            WP_CLI::error($result->get_error_message());
+        }
+    }
     if (get_post_field('post_excerpt', $id) === '') {
         $update = wp_update_post(wp_slash(['ID' => $id, 'post_excerpt' => $service['description']]), true);
         if (is_wp_error($update)) {
@@ -229,7 +237,7 @@ $hero = safai_import_group(
     safai_import_group(safai_import_heading('Professional cleaning for homes and businesses', 1)
         . safai_import_paragraph('Safai Cleaning Services Ltd provides one-off and regular cleaning across London and surrounding regions.')
         . safai_import_block('buttons', '<div class="wp-block-buttons">' .
-            safai_import_block('button', '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">Get a free quote</a></div>')
+            safai_import_block('button', '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/contact/">Get a free quote</a></div>')
             . safai_import_block('button', '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+447821541835">Call 07821 541835</a></div>', ['className' => 'is-style-outline']) . '</div>'))
     . safai_import_image($data['assets']['hero'], 'Safai professional cleaning services'),
     'safai-hero'
@@ -278,7 +286,19 @@ $testimonials = safai_import_page('testimonials', 'Customer Testimonials',
     . safai_import_paragraph(safai_import_link('mailto:info@safaicleaningservices.co.uk?subject=Safai%20customer%20feedback', 'Email your feedback'))
     . safai_import_paragraph('For a concern about your booking, ' . safai_import_link(home_url('/contact/'), 'contact the Safai team') . ' directly.'));
 
-$home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
+$home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero);
+$home_content = get_post_field('post_content', $home);
+$home_blocks = array_filter(parse_blocks($home_content), static function (array $block): bool {
+    return !in_array($block['attrs']['anchor'] ?? '', ['services', 'about', 'areas', 'faq', 'contact'], true);
+});
+$home_overview = str_replace('href="#contact"', 'href="/contact/"', serialize_blocks($home_blocks));
+if ($home_overview !== $home_content) {
+    $result = wp_update_post(wp_slash(['ID' => $home, 'post_content' => $home_overview]), true);
+    if (is_wp_error($result)) {
+        WP_CLI::error($result->get_error_message());
+    }
+}
+
 $links = [];
 foreach ($service_links as $previous => $current) {
     $links['href="' . esc_url($previous) . '"'] = 'href="' . esc_url($current) . '"';
