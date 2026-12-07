@@ -181,10 +181,12 @@ if (get_stylesheet() !== 'safai' || !shortcode_exists('safai_enquiry')) {
 }
 
 $data = json_decode(file_get_contents(__DIR__ . '/content.json'), true, flags: JSON_THROW_ON_ERROR);
-update_option('permalink_structure', '/%postname%/');
+global $wp_rewrite;
+$wp_rewrite->set_permalink_structure('/%postname%/');
 $contact = home_url('/#contact');
 $services_page = safai_import_page('services', 'Cleaning services', '');
 $cards = '';
+$service_links = [];
 foreach ($data['services'] as $order => $service) {
     $title = $service['title'];
     $image = safai_import_image($service['image'], $title);
@@ -193,8 +195,10 @@ foreach ($data['services'] as $order => $service) {
         . safai_import_heading('What’s included') . safai_import_list($service['tasks'])
         . safai_import_paragraph(safai_import_link($contact, 'Request a quote'));
     $id = safai_import_page($service['slug'], $title, $details, $services_page, $order);
+    $url = get_permalink($id);
+    $service_links[home_url('/?page_id=' . $id)] = $url;
     $cards .= safai_import_group($image . safai_import_heading($title, 3) . safai_import_paragraph(esc_html($service['description']))
-        . safai_import_paragraph(safai_import_link(get_permalink($id), 'Explore ' . $title)), 'safai-card');
+        . safai_import_paragraph(safai_import_link($url, 'Explore ' . $title)), 'safai-card');
 }
 if (get_post_field('post_content', $services_page) === '') {
     $result = wp_update_post(wp_slash(['ID' => $services_page, 'post_content' =>
@@ -246,6 +250,20 @@ $enquiry = safai_import_group(safai_import_heading('Request a quote')
     . safai_import_block('shortcode', '[safai_enquiry]'), 'safai-section', 'contact');
 
 $home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
+$links = [];
+foreach ($service_links as $previous => $current) {
+    $links['href="' . esc_url($previous) . '"'] = 'href="' . esc_url($current) . '"';
+}
+foreach ([$home, $services_page] as $page_id) {
+    $content = get_post_field('post_content', $page_id);
+    $updated = strtr($content, $links);
+    if ($updated !== $content) {
+        $result = wp_update_post(wp_slash(['ID' => $page_id, 'post_content' => $updated]), true);
+        if (is_wp_error($result)) {
+            WP_CLI::error($result->get_error_message());
+        }
+    }
+}
 $policies = [];
 foreach ($data['legal'] as $slug => $policy) {
     preg_match_all('~<(h2|p|ul)>(.*?)</\\1>~s', $policy['html'], $blocks, PREG_SET_ORDER);
