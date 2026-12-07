@@ -208,6 +208,13 @@ foreach ($data['services'] as $order => $service) {
     $id = safai_import_page($service['slug'], $title, $details, $services_page, $order);
     $service_content = get_post_field('post_content', $id);
     $updated_service = str_replace('href="' . esc_url(home_url('/#contact')) . '"', 'href="' . esc_url($contact) . '"', $service_content);
+    if (!str_contains($updated_service, 'id="service-planning"')) {
+        $updated_service .= safai_import_group(
+            safai_import_heading('What to tell us before booking') . safai_import_list($service['planning']),
+            'safai-section safai-callout',
+            'service-planning'
+        );
+    }
     if ($updated_service !== $service_content) {
         $result = wp_update_post(wp_slash(['ID' => $id, 'post_content' => $updated_service]), true);
         if (is_wp_error($result)) {

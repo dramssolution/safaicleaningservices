@@ -59,6 +59,7 @@ interface Service {
   image: string;
   longDescription: string;
   tasks: string[];
+  planning?: string[];
 }
 
 interface Review {
@@ -80,6 +81,7 @@ interface WordPressService {
   description: string;
   longDescription: string;
   tasks: string[];
+  planning?: string[];
   image: string;
 }
 
@@ -269,6 +271,7 @@ const SERVICES: Service[] = wordpress?.services.map((service, index) => {
     description: service.description || original?.description || '',
     longDescription: service.longDescription || original?.longDescription || '',
     tasks: service.tasks,
+    planning: service.planning,
     image: service.image || original?.image || '',
     icon: original?.icon || <Sparkles className="w-5 h-5" />,
   };
@@ -1373,7 +1376,7 @@ const ContactForm = () => {
     lastName: '',
     email: '',
     phone: '',
-    service: '',
+    service: SERVICES.find(service => service.slug === new URLSearchParams(location.search).get('service'))?.title || '',
     message: '',
     date: null,
     time: ''
@@ -1901,7 +1904,7 @@ const ServiceDetail = () => {
       <Navbar />
       <main className="flex-grow pt-20">
         {/* Hero Section */}
-        <div className="relative h-[40vh] min-h-[400px] flex items-center justify-center overflow-hidden">
+        <div className="relative min-h-64 flex items-center justify-center overflow-hidden py-12 md:py-18">
           <div className="absolute inset-0 bg-white/85 z-10"></div>
           <img 
             src={service.image} 
@@ -1911,7 +1914,7 @@ const ServiceDetail = () => {
             loading="eager"
             decoding="async"
           />
-          <div className="relative z-20 text-center px-6 max-w-4xl mx-auto mt-16">
+          <div className="relative z-20 text-center px-6 max-w-4xl mx-auto">
             <a href={servicesUrl || '/#services'} className="inline-flex items-center gap-2 text-brand-blue-deep hover:text-brand-green-sage mb-6 text-sm sm:text-base font-bold uppercase tracking-widest transition-colors">
               <ArrowLeft className="w-4 h-4" /> Back to Services
             </a>
@@ -1921,8 +1924,8 @@ const ServiceDetail = () => {
         </div>
 
         {/* Content Section */}
-        <div className="container mx-auto px-6 py-24">
-          <div className="grid lg:grid-cols-12 gap-16">
+        <div className="container mx-auto px-6 py-12 md:py-16">
+          <div className="grid lg:grid-cols-12 gap-8 xl:gap-14">
             
             {/* Main Content */}
             <div className="lg:col-span-8">
@@ -1939,7 +1942,7 @@ const ServiceDetail = () => {
                   What's Included
                 </h3>
                 
-                <div className="bg-brand-off-white rounded-3xl p-8 md:p-10 border border-gray-100">
+                <div className="bg-brand-off-white rounded-2xl p-5 md:p-8 border border-brand-blue-pale">
                   <ul className="grid sm:grid-cols-2 gap-y-6 gap-x-8">
                     {service.tasks.map((task, index) => (
                       <li key={index} className="flex items-start gap-4">
@@ -1952,6 +1955,14 @@ const ServiceDetail = () => {
                   </ul>
                 </div>
               </div>
+              {!!service.planning?.length && (
+                <section className="mt-8 rounded-2xl border border-brand-blue-pale p-5 md:p-8">
+                  <h2 className="text-2xl mb-4">What to tell us before booking</h2>
+                  <ul className="list-disc space-y-3 pl-5 text-gray-700">
+                    {service.planning.map(point => <li key={point}>{point}</li>)}
+                  </ul>
+                </section>
+              )}
             </div>
 
             {/* Sidebar */}
@@ -1962,7 +1973,7 @@ const ServiceDetail = () => {
                   Get a free, no-obligation quote for our {service.title} service today. Our team is ready to help.
                 </p>
                 <div className="space-y-4">
-                  <a href={quoteUrl || '/#contact'} className="block w-full bg-brand-green-sage hover:bg-brand-green-light text-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors">
+                  <a href={quoteUrl ? quoteUrl + '?service=' + encodeURIComponent(service.slug) : '/#contact'} className="block w-full bg-brand-green-sage hover:bg-brand-green-light text-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors">
                     Request a Quote
                   </a>
                   <a href={`https://wa.me/447821541835?text=${encodeURIComponent(`Hi Safai Services, I am interested in your ${service.title} service and would like to get a quote.`)}`} target="_blank" rel="noopener noreferrer" className="block w-full border border-white/20 hover:border-white text-center py-4 rounded-xl font-bold uppercase tracking-widest text-base transition-colors flex items-center justify-center gap-2">
@@ -1970,26 +1981,7 @@ const ServiceDetail = () => {
                   </a>
                 </div>
                 
-                <div className="mt-8 pt-8 border-t border-white/10">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                      <ShieldCheck className="w-5 h-5 text-brand-green-light" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-base">Scope agreed with you</div>
-                      <div className="text-sm text-blue-200">Discuss your requirements</div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
-                      <Star className="w-5 h-5 text-yellow-400" />
-                    </div>
-                    <div>
-                      <div className="font-bold text-base">Cleaning Support</div>
-                      <div className="text-sm text-blue-200">Request a tailored quote</div>
-                    </div>
-                  </div>
-                </div>
+                <p className="mt-5 text-sm text-blue-100">We’ll confirm the scope, price and available dates before you book.</p>
               </div>
             </div>
 

@@ -39,7 +39,18 @@ function safai_frontend_services(): array
         $description = '';
         $image = get_the_post_thumbnail_url($page, 'full') ?: '';
         $tasks = [];
+        $planning = [];
         foreach (parse_blocks($page->post_content) as $block) {
+            if (($block['attrs']['anchor'] ?? '') === 'service-planning') {
+                foreach ($block['innerBlocks'] as $inner) {
+                    if ($inner['blockName'] === 'core/list') {
+                        $planning = array_map(
+                            static fn ($item) => wp_specialchars_decode(wp_strip_all_tags($item['innerHTML']), ENT_QUOTES),
+                            $inner['innerBlocks']
+                        );
+                    }
+                }
+            }
             switch ($block['blockName']) {
                 case 'core/paragraph':
                     if ($description === '') {
@@ -67,6 +78,7 @@ function safai_frontend_services(): array
             'description' => $page->post_excerpt,
             'longDescription' => $description,
             'tasks' => $tasks,
+            'planning' => $planning,
             'image' => $image,
         ];
     }

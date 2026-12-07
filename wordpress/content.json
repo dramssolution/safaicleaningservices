@@ -13,6 +13,10 @@
         "Vacuuming and mopping all floors",
         "Interior window cleaning and frame wiping",
         "Cobweb removal from ceilings and corners"
+      ],
+      "planning": [
+        "List the rooms you want cleaned, their approximate size and any priorities such as limescale, grease or a frequently used room.",
+        "Mention any appliance interiors, interior windows or delicate surfaces. We can confirm which tasks are included in the quote."
       ]
     },
     {
@@ -28,6 +32,10 @@
         "Vacuuming carpets and mopping hard floors",
         "Kitchen/breakroom cleaning (surfaces, sinks, microwaves)",
         "Dusting monitors, keyboards, and office equipment"
+      ],
+      "planning": [
+        "Share the floor area, number of workstations and washrooms, building access hours and preferred cleaning frequency.",
+        "Tell us about secure rooms, alarms, keys, waste arrangements and areas used by staff or visitors."
       ]
     },
     {
@@ -43,6 +51,10 @@
         "Inside window cleaning",
         "Thorough vacuuming and hard floor washing",
         "Cleaning inside all cupboards and wardrobes"
+      ],
+      "planning": [
+        "Share the agent’s checklist, the handover date and whether the property will be empty at the time of cleaning.",
+        "List any appliances, carpets or furnished rooms that need attention. Deposit decisions are made under your tenancy agreement."
       ]
     },
     {
@@ -58,6 +70,10 @@
         "Washing interior windows to remove plaster and dust",
         "Vacuuming and mopping all floors to remove building residue",
         "Wiping down walls and ceilings"
+      ],
+      "planning": [
+        "Tell us what building work took place, which rooms are affected and whether contractors will still be on site.",
+        "Flag heavy waste, hazardous materials, unfinished surfaces or access constraints so we can confirm the scope before booking."
       ]
     },
     {
@@ -73,6 +89,10 @@
         "Hot water extraction (steam cleaning)",
         "Odor neutralization and deodorizing",
         "Grooming of carpet pile for faster drying"
+      ],
+      "planning": [
+        "Tell us the type and size of each carpet, rug or upholstered item, and describe any stains or previous treatments.",
+        "Share fabric care labels or instructions if available. The suitable method and likely results depend on the material and condition."
       ]
     },
     {
@@ -88,6 +108,10 @@
         "Restaurant and dining area sanitization",
         "Carpet care and hard floor maintenance",
         "Restocking of guest amenities"
+      ],
+      "planning": [
+        "Share the number of rooms and communal areas, turnover times and any access restrictions around guests.",
+        "List which tasks your own team handles and which you want included. We can discuss the schedule and scope in the quote."
       ]
     },
     {
@@ -103,6 +127,10 @@
         "Grout cleaning and whitening",
         "Sanitization of toilets, bidets, and sinks",
         "Polishing of all chrome and glass fixtures"
+      ],
+      "planning": [
+        "List the appliances, fixtures and surfaces that need attention, and tell us about limescale, grease or delicate finishes.",
+        "Mention any damaged grout or seals, care instructions and product restrictions before booking."
       ]
     },
     {
@@ -118,6 +146,10 @@
         "Full bathroom sanitization and descaling",
         "Washing of all woodwork (doors, frames, skirting)",
         "Thorough vacuuming and mopping of all floors"
+      ],
+      "planning": [
+        "Tell us your move date, whether the property will be empty and when you can provide access.",
+        "Share any priorities for cupboards, appliance interiors and windows so we can agree a room-by-room checklist."
       ]
     },
     {
@@ -133,6 +165,10 @@
         "Chemical disinfection (chlorination)",
         "System flushing and water testing",
         "Reporting and any specialist documentation agreed in the quotation"
+      ],
+      "planning": [
+        "Share the tank type and use, its location, approximate size and any access restrictions.",
+        "Tell us about any testing, disinfection or reporting requirements so we can confirm the scope and whether specialist support is needed."
       ]
     }
   ],

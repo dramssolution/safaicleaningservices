@@ -27,7 +27,10 @@ endif;
         <?php while (have_posts()) : the_post(); ?>
             <article <?php post_class(); ?>>
                 <?php if (!is_front_page()) : ?>
-                    <h1><?php the_title(); ?></h1>
+                    <header class="safai-page-intro">
+                        <nav aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a><span aria-hidden="true"> / </span><span aria-current="page"><?php the_title(); ?></span></nav>
+                        <h1><?php the_title(); ?></h1>
+                    </header>
                 <?php endif; ?>
                 <?php the_content(); ?>
             </article>
