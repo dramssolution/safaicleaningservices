@@ -2000,6 +2000,88 @@ const ServiceDetail = () => {
   );
 };
 
+const HomeOverview = () => {
+  const featuredSlugs = ['home-deep-cleaning', 'office-workplace-cleaning', 'end-of-tenancy-cleaning'];
+  const featuredServices = SERVICES.filter(service => featuredSlugs.includes(service.slug));
+  const reasons = [
+    { icon: CheckCircle2, title: 'A clear scope', copy: 'Agree which rooms, surfaces and tasks are included before booking.' },
+    { icon: Calendar, title: 'A time that suits the property', copy: 'Tell us your preferred date, access arrangements and how often you need cleaning.' },
+    { icon: MessageSquare, title: 'A direct point of contact', copy: 'Use the quote form, phone or WhatsApp to discuss requirements or ask about an existing booking.' },
+  ];
+
+  return (
+    <>
+      {featuredServices.length > 0 && (
+        <section aria-labelledby="home-services" className="bg-brand-off-white py-14 md:py-20">
+          <div className="container mx-auto px-6">
+            <div className="max-w-2xl mb-8">
+              <h2 id="home-services" className="text-3xl md:text-4xl mb-3">Cleaning services</h2>
+              <p className="text-brand-text-muted">Find the right clean for your home, workplace or next move.</p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-3">
+              {featuredServices.map(service => (
+                <article key={service.slug} className="min-w-0 flex flex-col overflow-hidden rounded-xl border border-brand-blue-pale bg-white">
+                  <img src={service.image} alt="" className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
+                  <div className="flex flex-1 flex-col items-start p-5 md:p-6">
+                    <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+                    <p className="text-brand-text-muted mb-5">{service.description}</p>
+                    <a href={`/services/${service.slug}/`} className="mt-auto inline-flex items-center gap-2 font-semibold text-brand-blue-mid hover:underline">
+                      Service details <span className="sr-only">for {service.title}</span><ArrowRight aria-hidden="true" className="w-4 h-4" />
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <a href={servicesUrl || '/services/'} className="inline-flex items-center gap-2 mt-7 font-semibold text-brand-blue-mid hover:underline">
+              View all cleaning services <ArrowRight aria-hidden="true" className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="home-about" className="container mx-auto px-6 py-14 md:py-20">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 id="home-about" className="text-3xl md:text-4xl mb-4">About Safai</h2>
+            <p className="text-brand-text-muted mb-4">Safai Services Ltd provides residential and commercial cleaning. We help households, workplaces and property teams agree a clean that fits their space, schedule and priorities.</p>
+            <p className="text-brand-text-muted mb-5">We take enquiries for one-off and regular cleaning. Availability depends on your postcode, service and preferred date.</p>
+            <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <a href={wordpress?.sitePages?.about?.url || '/about/'} className="font-semibold text-brand-blue-mid hover:underline">More about Safai</a>
+              <a href={coverageUrl || '/coverage/'} className="font-semibold text-brand-blue-mid hover:underline">Check service areas</a>
+            </div>
+          </div>
+          <div className="rounded-xl bg-brand-off-white p-5 sm:p-8">
+            <h2 className="text-2xl md:text-3xl mb-5">Why choose Safai?</h2>
+            <ul className="grid gap-5">
+              {reasons.map(({icon: Icon, title, copy}) => (
+                <li key={title} className="flex gap-4">
+                  <Icon aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-brand-blue-mid" />
+                  <div>
+                    <h3 className="font-bold mb-1">{title}</h3>
+                    <p className="text-brand-text-muted">{copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-how-it-works" className="border-y border-brand-blue-pale bg-brand-off-white py-12 md:py-16">
+        <div className="container mx-auto px-6">
+          <h2 id="home-how-it-works" className="text-3xl md:text-4xl mb-6">How it works</h2>
+          <ol className="grid gap-6 md:grid-cols-3">
+            <li><h3 className="font-bold mb-2">Tell us what you need</h3><p className="text-brand-text-muted">Send your postcode, property details and preferred date.</p></li>
+            <li><h3 className="font-bold mb-2">Review your quote</h3><p className="text-brand-text-muted">We confirm availability and agree the work, price and access arrangements with you.</p></li>
+            <li><h3 className="font-bold mb-2">Confirm your clean</h3><p className="text-brand-text-muted">Once you accept the quote, we agree the booking and carry out the listed tasks.</p></li>
+          </ol>
+          <a href={wordpress?.sitePages?.faq?.url || '/faq/'} className="inline-block mt-6 font-semibold text-brand-blue-mid hover:underline">Read the cleaning FAQs</a>
+        </div>
+      </section>
+    </>
+  );
+};
+
 const HomePage = () => {
   return (
     <div className="min-h-screen flex flex-col">
@@ -2007,16 +2089,8 @@ const HomePage = () => {
       <main className="flex-grow">
         <Hero />
         <Ticker />
-        {wordpress ? (
-          <section aria-labelledby="home-services" className="container mx-auto px-6 py-16 text-center">
-            <h2 id="home-services" className="text-3xl md:text-4xl mb-5">Cleaning for homes and businesses</h2>
-            <p className="max-w-2xl mx-auto mb-7 text-brand-text-muted">Explore our cleaning services and find the right option for your property.</p>
-            <a href={servicesUrl || '/services/'} className="inline-flex items-center gap-2 rounded-lg bg-brand-blue-mid px-6 py-3 font-semibold text-white">
-              View cleaning services <ArrowRight className="w-4 h-4" />
-            </a>
-          </section>
-        ) : <><Services /><WhyUs /><Process /><Areas /><About /></>}
-        
+        {wordpress ? <HomeOverview /> : <><Services /><WhyUs /><Process /><Areas /><About /></>}
+
         {/* CTA Band */}
         <section className="bg-linear-to-br from-brand-blue-mid to-brand-blue-deep py-24 relative overflow-hidden text-center">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-green-sage/10 rounded-full blur-3xl -translate-y-1/2"></div>
@@ -2028,7 +2102,7 @@ const HomePage = () => {
             className="container mx-auto px-6 relative z-10"
           >
             <span className="inline-block bg-white/10 text-brand-green-light text-base font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-6">Ready to Get Started?</span>
-            <h2 className="text-white text-4xl font-bold mb-6">Book Your Free Quote Today</h2>
+            <h2 className="text-white text-4xl font-bold mb-6">Request a Free Cleaning Quote</h2>
             <p className="text-white/70 max-w-xl mx-auto mb-10 text-lg">Request a quote and confirm the included work, price and availability with our team.</p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href={quoteUrl || '#contact'} className="bg-white text-brand-blue-mid hover:bg-brand-blue-pale px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 shadow-xl">
