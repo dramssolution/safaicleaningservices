@@ -1769,6 +1769,7 @@ const FAQ = () => {
 };
 
 const Footer = () => {
+  if (wordpress) return null;
   return (
     <footer className="bg-[#060d1a] pt-20">
       <div className="container mx-auto px-6">
@@ -2342,45 +2343,6 @@ function WordPressPolicy({slug, fallback}: {slug: string; fallback: ReactNode}) 
   );
 }
 
-const LoadingScreen = () => {
-  return (
-    <motion.div
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white text-brand-blue-deep"
-    >
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.5 }}
-        className="text-center"
-      >
-        <div className="font-serif text-4xl md:text-5xl font-extrabold mb-4">Safai Services</div>
-        <div className="text-brand-blue-mid tracking-[0.3em] uppercase text-base mb-8 font-semibold">Welcome</div>
-        
-        <div className="flex items-center justify-center gap-2">
-          <motion.div 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0 }}
-            className="w-2.5 h-2.5 rounded-full bg-brand-blue-mid"
-          />
-          <motion.div 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
-            className="w-2.5 h-2.5 rounded-full bg-brand-blue-mid"
-          />
-          <motion.div 
-            animate={{ scale: [1, 1.5, 1], opacity: [0.3, 1, 0.3] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.4 }}
-            className="w-2.5 h-2.5 rounded-full bg-brand-blue-mid"
-          />
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-};
-
 const CookieBanner = () => {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -2427,23 +2389,14 @@ const CookieBanner = () => {
 };
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
   useEffect(() => {
     const fallback = document.getElementById('safai-wordpress-fallback');
     if (fallback) fallback.hidden = true;
 
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1500);
-    return () => clearTimeout(timer);
   }, []);
 
   return (
     <Router>
-      <AnimatePresence mode="wait">
-        {isLoading && <LoadingScreen key="loading" />}
-      </AnimatePresence>
       <RouteScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />

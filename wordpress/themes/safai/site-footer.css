@@ -1,0 +1,19 @@
+.safai-site-footer {
+    background: #0d2247;
+    color: #dce5f2;
+    padding: 3rem 0 1.5rem;
+    overflow-wrap: anywhere;
+}
+.safai-site-footer-inner { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+.safai-site-footer-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.safai-site-footer a { color: inherit; text-decoration: none; }
+.safai-site-footer a:hover, .safai-site-footer a:focus-visible { color: white; text-decoration: underline; }
+.safai-site-footer h2, .safai-site-footer-brand { display: block; color: white; font: 700 1rem/1.35 system-ui, sans-serif; margin: 0 0 .85rem; }
+.safai-site-footer ul { list-style: none; margin: 0; padding: 0; }
+.safai-site-footer li + li, .safai-site-footer p + p { margin-block-start: .45rem; }
+.safai-site-footer p { margin: 0; }
+.safai-site-footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; border-top: 1px solid #536684; margin-top: 2rem; padding-top: 1rem; }
+.safai-site-footer-bottom ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.safai-site-footer-bottom li + li { margin: 0; }
+@media (max-width: 900px) { .safai-site-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .safai-site-footer-columns { grid-template-columns: 1fr; gap: 1.5rem; } }

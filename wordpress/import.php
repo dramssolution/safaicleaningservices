@@ -286,6 +286,45 @@ $testimonials = safai_import_page('testimonials', 'Customer Testimonials',
     . safai_import_paragraph(safai_import_link('mailto:info@safaicleaningservices.co.uk?subject=Safai%20customer%20feedback', 'Email your feedback'))
     . safai_import_paragraph('For a concern about your booking, ' . safai_import_link(home_url('/contact/'), 'contact the Safai team') . ' directly.'));
 
+$page_details = [
+    'services' => [
+        'Choosing a cleaning service',
+        'For a home, start with the rooms and tasks you want covered. For a workplace, tell us the premises type, access hours and preferred cleaning frequency. For specialist work, please include the surface, equipment or site conditions you need us to consider.',
+    ],
+    'about' => [
+        'Who we work with',
+        'We take enquiries from households, office managers, landlords, tenants and hospitality teams. Safai Services Ltd trades as Safai Cleaning Services. Our registered office is at 128 City Road, London, EC1V 2NX.',
+    ],
+    'coverage' => [
+        'What we need to confirm coverage',
+        'Send your postcode, property type and the service you need. We use those details to confirm availability and discuss access, timing and the work to include.',
+    ],
+    'faq' => [
+        'What information should I send with my enquiry?',
+        'Include your postcode, the rooms or areas to clean, any access or parking instructions and your preferred date. Tell us if you need a one-off visit or a regular service.',
+    ],
+];
+foreach ($page_details as $slug => [$heading, $copy]) {
+    $page = get_page_by_path($slug);
+    $anchor = 'safai-' . $slug . '-details';
+    if (str_contains($page->post_content, 'id="' . $anchor . '"')) {
+        continue;
+    }
+    $details = safai_import_group(
+        safai_import_heading($heading) . safai_import_paragraph(esc_html($copy))
+        . safai_import_paragraph(safai_import_link($contact, 'Request a quote')),
+        'safai-section safai-callout',
+        $anchor
+    );
+    $result = wp_update_post(wp_slash([
+        'ID' => $page->ID,
+        'post_content' => $page->post_content . $details,
+    ]), true);
+    if (is_wp_error($result)) {
+        WP_CLI::error($result->get_error_message());
+    }
+}
+
 $home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero);
 $home_content = get_post_field('post_content', $home);
 $home_blocks = array_filter(parse_blocks($home_content), static function (array $block): bool {

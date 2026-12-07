@@ -39,9 +39,5 @@ endif;
 </main>
 <?php if ($use_frontend) : ?>
         </div>
-        <?php wp_footer(); ?>
-    </body>
-    </html>
-<?php else : ?>
-    <?php get_footer(); ?>
 <?php endif; ?>
+<?php get_footer(); ?>

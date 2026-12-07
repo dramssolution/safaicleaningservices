@@ -17,6 +17,7 @@ add_action('after_setup_theme', function () {
 });
 
 add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_style('safai-site-footer', get_theme_file_uri('site-footer.css'), [], '1.0.0');
     if (!safai_uses_frontend()) {
         wp_enqueue_style('safai', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
         return;
