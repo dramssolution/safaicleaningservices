@@ -363,8 +363,18 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const pageLinks = wordpress?.sitePages ? [
+    ['Home', '/'],
+    ['Services', wordpress.sitePages.services?.url],
+    ['About', wordpress.sitePages.about?.url],
+    ['Coverage', wordpress.sitePages.coverage?.url],
+    ['FAQ', wordpress.sitePages.faq?.url],
+    ['Testimonials', wordpress.sitePages.testimonials?.url],
+    ['Contact', wordpress.sitePages.contact?.url],
+  ].filter((entry): entry is [string, string] => Boolean(entry[1])) : null;
+
   const NavLink = ({ href, children, className, onClick }: { href: string, children: ReactNode, className?: string, onClick?: () => void }) => {
-    if (isHome) {
+    if (!href.startsWith('#') || isHome) {
       return (
         <a href={href} className={className} onClick={onClick}>
           {children}
@@ -403,11 +413,11 @@ const Navbar = () => {
             </>}
           </Link>
 
-          <ul className="hidden lg:flex items-center gap-10">
-            {['Services', 'Why Us', 'Areas', 'About', 'Contact'].map((item) => (
+          <ul className="hidden xl:flex items-center gap-4 2xl:gap-6">
+            {(pageLinks ?? ['Services', 'Why Us', 'Areas', 'About', 'Contact'].map(item => [item, '#' + item.toLowerCase().replace(' ', '-')])).map(([item, href]) => (
               <li key={item}>
                 <NavLink 
-                  href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                  href={href}
                   className="text-gray-600 text-base font-medium tracking-wider uppercase hover:text-brand-blue-deep transition-colors relative group"
                 >
                   {item}
@@ -426,7 +436,7 @@ const Navbar = () => {
               Free Quote
             </NavLink>
             <button 
-              className="lg:hidden text-brand-blue-deep p-2"
+              className="xl:hidden text-brand-blue-deep p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
@@ -445,7 +455,7 @@ const Navbar = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="lg:hidden fixed inset-0 w-full h-screen [height:100dvh] bg-white z-[100] flex flex-col overflow-y-auto"
+            className="xl:hidden fixed inset-0 w-full h-screen [height:100dvh] bg-white z-[100] flex flex-col overflow-y-auto"
           >
             <div className="flex items-center justify-between h-20 px-6 border-b border-gray-100 flex-shrink-0">
               <Link to="/" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
@@ -471,7 +481,7 @@ const Navbar = () => {
 
             <div className="flex-1 flex flex-col justify-between px-6 py-6 sm:py-8 overflow-y-auto">
               <ul className="flex flex-col items-center justify-center my-auto gap-5 sm:gap-6 w-full py-4">
-                {['Services', 'Why Us', 'Areas', 'About', 'Contact'].map((item, index) => (
+                {(pageLinks ?? ['Services', 'Why Us', 'Areas', 'About', 'Contact'].map(item => [item, '#' + item.toLowerCase().replace(' ', '-')])).map(([item, href], index) => (
                   <motion.li 
                     key={item}
                     initial={{ opacity: 0, y: 15 }}
@@ -480,7 +490,7 @@ const Navbar = () => {
                     className="w-full text-center"
                   >
                     <NavLink 
-                      href={`#${item.toLowerCase().replace(' ', '-')}`} 
+                      href={href}
                       className="text-brand-blue-deep text-2xl sm:text-3xl font-bold block py-1.5 hover:text-brand-green-sage transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >

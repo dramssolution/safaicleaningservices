@@ -168,7 +168,18 @@ function safai_import_menu(string $name, array $items): int
         $details = is_int($target)
             ? ['menu-item-object-id' => $target, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type']
             : ['menu-item-url' => $target, 'menu-item-title' => $title];
-        $result = wp_update_nav_menu_item($id, 0, $details + ['menu-item-status' => 'publish']);
+        $previous_anchor = ['About' => '/#about', 'Coverage' => '/#areas', 'FAQ' => '/#faq'][$title] ?? null;
+        $item_id = 0;
+        if ($previous_anchor && is_int($target)) {
+            foreach ($existing_items as $item) {
+                if ($item->object === 'custom' && $item->url === home_url($previous_anchor)) {
+                    $item_id = $item->ID;
+                    $details['menu-item-position'] = $item->menu_order;
+                    break;
+                }
+            }
+        }
+        $result = wp_update_nav_menu_item($id, $item_id, $details + ['menu-item-title' => $title, 'menu-item-status' => 'publish']);
         if (is_wp_error($result)) {
             WP_CLI::error($result->get_error_message());
         }
@@ -260,6 +271,13 @@ safai_import_page('coverage', 'Cleaning Service Areas', safai_import_paragraph('
 safai_import_page('faq', 'Cleaning FAQs', $faq);
 safai_import_page('contact', 'Contact Safai and Request a Quote', $enquiry);
 
+$testimonials = safai_import_page('testimonials', 'Customer Testimonials',
+    safai_import_paragraph('Have you booked a clean with Safai? We welcome feedback about the service you received.')
+    . safai_import_heading('Share your feedback')
+    . safai_import_paragraph('Tell us which service you booked, how it went and what we could improve. Please mention whether you’re happy for us to share your comments.')
+    . safai_import_paragraph(safai_import_link('mailto:info@safaicleaningservices.co.uk?subject=Safai%20customer%20feedback', 'Email your feedback'))
+    . safai_import_paragraph('For a concern about your booking, ' . safai_import_link(home_url('/contact/'), 'contact the Safai team') . ' directly.'));
+
 $home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
 $links = [];
 foreach ($service_links as $previous => $current) {
@@ -303,8 +321,9 @@ update_option('page_on_front', $home);
 update_option('wp_page_for_privacy_policy', $policies['Privacy Policy']);
 set_theme_mod('nav_menu_locations', [
     'primary' => safai_import_menu('Safai header', [
-        'Home' => home_url('/'), 'Services' => $services_page, 'About' => home_url('/#about'),
-        'Coverage' => home_url('/#areas'), 'FAQ' => home_url('/#faq'),
+        'Home' => home_url('/'), 'Services' => $services_page, 'About' => get_page_by_path('about')->ID,
+        'Coverage' => get_page_by_path('coverage')->ID, 'FAQ' => get_page_by_path('faq')->ID,
+        'Testimonials' => $testimonials, 'Contact' => get_page_by_path('contact')->ID,
     ]),
     'footer' => safai_import_menu('Safai policies', $policies),
 ]);

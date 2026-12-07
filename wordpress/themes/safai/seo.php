@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 function safai_page_directory(): array
 {
     $pages = [];
-    foreach (['services', 'about', 'coverage', 'faq', 'contact'] as $slug) {
+    foreach (['services', 'about', 'coverage', 'faq', 'testimonials', 'contact'] as $slug) {
         $page = get_page_by_path($slug);
         if ($page && $page->post_status === 'publish') {
             $pages[$slug] = ['title' => get_the_title($page), 'url' => get_permalink($page)];
@@ -58,6 +58,7 @@ add_action('wp_head', function (): void {
         'about' => 'Learn about Safai Services Ltd and how we agree the work, access requirements and schedule for residential and commercial cleaning.',
         'coverage' => 'See the areas listed by Safai Cleaning Services and ask about availability for your postcode, property and preferred date.',
         'faq' => 'Read answers about cleaning quotes, bookings, products, staff checks and what to do if you have a concern about your clean.',
+        'testimonials' => 'Share feedback about your Safai cleaning service and find the right contact for a booking concern.',
         'contact' => 'Request a Safai cleaning quote by form, phone, email or WhatsApp. Share your postcode, cleaning requirements and preferred date.',
         'privacy-policy' => 'Learn how Safai Services Ltd handles website enquiries, contact information and your privacy rights.',
         'terms-of-service' => 'Read Safai’s website terms for cleaning quotes, booking requests and service scope.',
