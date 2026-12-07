@@ -104,8 +104,8 @@ const originalServices: Service[] = [
     id: '01',
     slug: 'home-deep-cleaning',
     title: 'Home Deep Cleaning',
-    description: 'Thorough top-to-bottom residential cleaning covering every room, surface, and fixture for a refreshed, hygienic home.',
-    longDescription: 'Our comprehensive Home Deep Cleaning service is designed to rejuvenate your living space from top to bottom. We go beyond standard cleaning to tackle hidden dirt, grime, and allergens, ensuring a truly hygienic and refreshed environment. Perfect for spring cleaning, preparing for guests, or simply maintaining a pristine home.',
+    description: 'Detailed cleaning of rooms, surfaces and fixtures in your home.',
+    longDescription: 'A deeper clean for kitchens, bathrooms and living areas. We agree the rooms, surfaces and tasks with you before booking.',
     icon: <Home className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1CdNqTU9BsZbyh5GMN5SQ0c2n4ZMzXwPs',
     tasks: [
@@ -121,8 +121,8 @@ const originalServices: Service[] = [
     id: '02',
     slug: 'office-workplace-cleaning',
     title: 'Office & Workplace Cleaning',
-    description: 'Professional cleaning for offices, co-working spaces, and commercial premises — keeping your workplace productive and presentable.',
-    longDescription: 'A clean office is essential for employee productivity and creating a positive impression on clients. Our Office & Workplace Cleaning service provides reliable, discreet, and thorough cleaning tailored to your business hours and specific requirements. We ensure your commercial space is always welcoming and hygienic.',
+    description: 'Cleaning for offices, shared workspaces and commercial premises.',
+    longDescription: 'Discuss the size of your workplace, access arrangements and preferred cleaning schedule. The quotation sets out the agreed rooms and tasks.',
     icon: <Briefcase className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1XqG5ALpQW89PKe60NCiEShD6wLODrG69',
     tasks: [
@@ -138,8 +138,8 @@ const originalServices: Service[] = [
     id: '03',
     slug: 'end-of-tenancy-cleaning',
     title: 'End-of-Tenancy Cleaning',
-    description: 'Landlord and estate agent approved deep cleans designed to secure your full deposit return. We clean to the highest tenancy standards.',
-    longDescription: 'Moving out can be stressful. Our End-of-Tenancy Cleaning service guarantees a spotless property that meets the strict standards of landlords and letting agents. We provide a comprehensive clean designed to help you secure your full deposit return without the hassle.',
+    description: 'Detailed cleaning for tenants, landlords and letting agents at the end of a tenancy.',
+    longDescription: 'Moving out can be stressful. Our end-of-tenancy service covers the agreed property checklist. Cleaning is one part of a tenancy inspection. Deposit decisions are made under your tenancy agreement.',
     icon: <Key className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/16aPJRjwh3sKCPv0jLkCNDqzB60N9qCu6',
     tasks: [
@@ -155,8 +155,8 @@ const originalServices: Service[] = [
     id: '04',
     slug: 'post-construction-clean',
     title: 'Post-Construction Clean',
-    description: 'Specialist builders cleans after renovation or construction — removing dust, debris, and residue to leave your site spotless and ready.',
-    longDescription: 'After the builders leave, the real work begins. Our Post-Construction Clean removes the stubborn dust, paint splatters, and debris left behind after renovations or new builds. We transform your construction site into a pristine, ready-to-use space.',
+    description: 'Cleaning of dust and residue after building or renovation work.',
+    longDescription: 'We assess the site, access and remaining residue before agreeing the clean. Hazardous materials, heavy waste removal and specialist treatments must be discussed separately.',
     icon: <HardHat className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1v9BZ1jTJbaLdxmdvg_x6JVEv8JK4cPMa',
     tasks: [
@@ -172,8 +172,8 @@ const originalServices: Service[] = [
     id: '05',
     slug: 'carpet-upholstery-cleaning',
     title: 'Carpet & Upholstery Cleaning',
-    description: 'Deep extraction cleaning restores carpets, rugs, and upholstery — eliminating stains, allergens, and odours effectively.',
-    longDescription: 'Revitalize your soft furnishings with our professional Carpet & Upholstery Cleaning. Using advanced hot water extraction methods, we remove deep-seated dirt, stubborn stains, allergens, and odors, extending the life of your carpets and furniture while improving indoor air quality.',
+    description: 'Cleaning enquiries for carpets, rugs and upholstered furniture.',
+    longDescription: 'The cleaning method depends on the fabric, condition and care instructions. We discuss suitability and expected results before treatment. Stain removal results vary.',
     icon: <Waves className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1l-BFQ9_7fFtk6lCZmg9CZlpipoYcDH70',
     tasks: [
@@ -189,8 +189,8 @@ const originalServices: Service[] = [
     id: '06',
     slug: 'hotel-hospitality-cleaning',
     title: 'Hotel & Hospitality Cleaning',
-    description: 'Consistent, discreet housekeeping and deep cleaning tailored to the exacting standards of the hospitality industry.',
-    longDescription: 'In the hospitality industry, cleanliness is paramount to guest satisfaction. Our Hotel & Hospitality Cleaning services provide reliable, high-standard housekeeping and deep cleaning solutions. We work discreetly and efficiently to ensure every room and public area meets the highest expectations.',
+    description: 'Room and shared-area cleaning enquiries for hotels and hospitality premises.',
+    longDescription: 'Discuss guest-room turnover, shared spaces and access times with us. The cleaning schedule and included tasks are agreed in the quotation.',
     icon: <Utensils className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1xFtKkdwDBBivj1Zw51Jl0hITi-bXoUG0',
     tasks: [
@@ -206,8 +206,8 @@ const originalServices: Service[] = [
     id: '07',
     slug: 'kitchen-bathroom-deep-clean',
     title: 'Kitchen & Bathroom Deep Clean',
-    description: 'Targeted deep cleaning of kitchens and bathrooms — sanitising surfaces, appliances, grout, and hard-to-reach areas.',
-    longDescription: 'Kitchens and bathrooms are the most heavily used areas in any property and require specialized attention. Our targeted deep clean focuses on sanitizing, descaling, and degreasing these critical spaces, ensuring they are not just visually clean, but hygienically safe.',
+    description: 'Focused cleaning of kitchen and bathroom surfaces, fixtures and appliances.',
+    longDescription: 'We agree the surfaces, appliances and cleaning tasks with you. Please tell us about delicate finishes, damaged seals or product restrictions before booking.',
     icon: <Droplets className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/13yF-744n_G1kLw0jJp1YHSV8MKI22j1B',
     tasks: [
@@ -223,8 +223,8 @@ const originalServices: Service[] = [
     id: '08',
     slug: 'move-in-move-out-cleaning',
     title: 'Move-In / Move-Out Cleaning',
-    description: 'Starting fresh or handing back keys? Our move cleaning ensures properties are immaculate for new occupants or inspections.',
-    longDescription: 'Make your transition seamless with our Move-In / Move-Out Cleaning service. Whether you are preparing a new home for your family or ensuring a property is pristine for the next occupants, our thorough cleaning process covers every detail, providing peace of mind during a busy time.',
+    description: 'Cleaning for an empty property before or after a move.',
+    longDescription: 'We agree a room-by-room checklist for the property. Please tell us about appliance interiors, cupboards, windows and access requirements when requesting a quote.',
     icon: <Truck className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1mI1TIPoGN34P4b2EeiOKAkSuK_UKMfeI',
     tasks: [
@@ -240,8 +240,8 @@ const originalServices: Service[] = [
     id: '09',
     slug: 'water-tank-cleaning',
     title: 'Water Tank Cleaning',
-    description: 'Specialist water storage tank inspection, disinfection, and cleaning — fully compliant with UK water hygiene regulations.',
-    longDescription: 'Maintaining clean water storage is critical for health and safety compliance. Our specialist Water Tank Cleaning service provides thorough inspection, cleaning, and disinfection of water tanks, ensuring your water supply remains safe and compliant with all UK regulations.',
+    description: 'Water storage tank cleaning enquiries, subject to assessment.',
+    longDescription: 'Contact us to discuss the tank type, access and cleaning requirements. Any disinfection, sampling or specialist assessment must be agreed in the quotation.',
     icon: <Waves className="w-5 h-5" />,
     image: 'https://lh3.googleusercontent.com/d/1DLVv2nMfhxu9KElxbQMp8uLJ_QlRwxEX',
     tasks: [
@@ -250,7 +250,7 @@ const originalServices: Service[] = [
       'Removal of sludge, scale, and biofilm',
       'Chemical disinfection (chlorination)',
       'System flushing and water testing',
-      'Provision of compliance certification'
+      'Reporting and any specialist documentation agreed in the quotation'
     ]
   }
 ];
@@ -330,9 +330,9 @@ const TICKER_ITEMS = [
   'Professional Cleaning Services',
   'London & UK Wide',
   'Residential & Commercial',
-  'COSHH Compliant',
-  'DBS Checked Staff',
-  'Fully Insured',
+  'Cleaning Plans',
+  'Home & Workplace Cleaning',
+  'Agreed Cleaning Scope',
   'Eco-Friendly Products',
   'Free No-Obligation Quotes'
 ];
@@ -462,6 +462,7 @@ const Navbar = () => {
               <button 
                 className="text-brand-blue-deep p-2"
                 onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close navigation"
               >
                 <X size={32} />
               </button>
@@ -542,7 +543,7 @@ const HERO_CONTENT = [
         Single Time
       </>
     ),
-    description: "Safai Services Ltd provides premium residential and commercial cleaning across London and the UK — by trained, vetted professionals committed to the highest standards."
+    description: "Safai Services Ltd provides residential and commercial cleaning. Check availability for your property and postcode with our team."
   },
   {
     subtitle: "Commercial & Residential",
@@ -553,18 +554,18 @@ const HERO_CONTENT = [
         Environments
       </>
     ),
-    description: "From office buildings to private homes, our expert team ensures a pristine, hygienic space tailored to your specific needs and schedule."
+    description: "From office buildings to private homes, our expert team works to the cleaning scope tailored to your specific needs and schedule."
   },
   {
     subtitle: "Trusted Professionals",
     title: (
       <>
         Reliable Service,<br />
-        Guaranteed<br />
+        Careful<br />
         Satisfaction
       </>
     ),
-    description: "Fully insured, DBS-checked, and highly trained cleaners ready to transform your property with eco-friendly products and meticulous attention to detail."
+    description: "Discuss your property, preferred products and any staff vetting or insurance requirements with our team before booking."
   },
   {
     subtitle: "Expert Cleaning Team",
@@ -575,7 +576,7 @@ const HERO_CONTENT = [
         Results
       </>
     ),
-    description: "Our experienced professionals use industry-leading techniques to deliver a deep clean that exceeds expectations, leaving your space immaculate."
+    description: "Discuss your cleaning priorities and preferred schedule with our team."
   }
 ];
 
@@ -637,7 +638,7 @@ const Hero = () => {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-8 border-t border-gray-100 w-full max-w-xl">
-              {['COSHH Compliant', 'DBS Checked', 'Fully Insured', 'Eco-Friendly', '5★ Rated'].map((pill) => (
+              {['Cleaning Plans', 'Flexible Scheduling', 'Agreed Cleaning Scope', 'Product Options', 'Request a Quote'].map((pill) => (
                 <div key={pill} className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-1.5 text-base font-semibold text-gray-600">
                   <div className="w-1.5 h-1.5 rounded-full bg-brand-green-sage"></div>
                   {pill}
@@ -672,7 +673,7 @@ const Hero = () => {
                 <Star className="w-6 h-6 fill-current" />
               </div>
               <div>
-                <div className="text-brand-blue-deep font-bold text-base">Top Rated</div>
+                <div className="text-brand-blue-deep font-bold text-base">Cleaning Support</div>
                 <div className="text-gray-500 text-sm">Cleaning Service</div>
               </div>
             </div>
@@ -744,12 +745,12 @@ const About = () => {
 
             <div className="grid sm:grid-cols-2 gap-y-5 gap-x-8 mb-10">
               {[
-                'Fully Insured & Certified',
-                'Vetted & Trained Staff',
-                'Eco-Friendly Practices',
-                'Health & Safety Compliant',
+                'Agreed Cleaning Checklist',
+                'Cleaning Requirements Discussed',
+                'Product Choices Discussed',
+                'Site Requirements Discussed',
                 'Custom Cleaning Plans',
-                'Quality Assurance Systems'
+                'Customer Feedback Welcome'
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
@@ -759,7 +760,7 @@ const About = () => {
             </div>
 
             <div className="inline-block bg-brand-blue-pale/30 px-6 py-4 rounded-xl border border-brand-blue-pale">
-              <p className="text-brand-blue-mid text-sm font-bold tracking-widest uppercase mb-1">Company Registration No</p>
+              <p className="text-brand-blue-mid text-sm font-bold tracking-widest uppercase mb-1">Registered company · Safai Services Ltd</p>
               <p className="text-2xl font-bold text-brand-blue-deep">16791702</p>
             </div>
           </motion.div>
@@ -836,7 +837,7 @@ const Services = () => {
           <span className="inline-block bg-brand-blue-pale text-brand-blue-bright text-base font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-6">What We Offer</span>
           <h2 className="text-4xl font-bold mb-4">Our Professional Cleaning Services</h2>
           <div className="divider mx-auto"></div>
-          <p className="text-brand-text-muted">Every service is fully customisable to your specific requirements and budget. Contact us for a free, no-obligation quote.</p>
+          <p className="text-brand-text-muted">Tell us your requirements and budget so we can confirm the available options. Contact us for a free, no-obligation quote.</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -893,7 +894,7 @@ const Services = () => {
         </div>
 
         <div className="text-center mt-16">
-          <p className="text-base text-brand-text-muted mb-6">All services are fully customisable. Contact us for a tailored quote.</p>
+          <p className="text-base text-brand-text-muted mb-6">Service scope is agreed before booking. Contact us for a tailored quote.</p>
           <a href="#contact" className="bg-brand-blue-mid hover:bg-brand-blue-bright text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all shadow-xl">
             Request Your Free Quote
           </a>
@@ -948,10 +949,10 @@ const WhyUs = () => {
             
             <div className="grid grid-cols-2 gap-4">
               {[
-                { n: <AnimatedCounter value={10} suffix="+" />, l: 'Cities Covered' },
-                { n: <AnimatedCounter value={100} suffix="%" />, l: 'DBS Checked' },
-                { n: <AnimatedCounter value={5} suffix="★" />, l: 'Client Rating' },
-                { n: <AnimatedCounter value={24} suffix="/7" />, l: 'Support' }
+                { n: 'Home', l: 'Cleaning' },
+                { n: 'Office', l: 'Cleaning' },
+                { n: 'One-off', l: 'Enquiries' },
+                { n: 'Regular', l: 'Enquiries' }
               ].map((stat, i) => (
                 <div key={i} className="bg-white/5 border border-white/10 p-4 rounded text-center">
                   <div className="font-serif text-2xl font-bold text-white">{stat.n}</div>
@@ -973,10 +974,10 @@ const WhyUs = () => {
             
             <div className="space-y-8 mt-10">
               {[
-                { title: 'Trained & Vetted Professionals', desc: 'Every team member undergoes DBS checks, background verification, and structured training before their first appointment.', icon: <ShieldCheck className="w-6 h-6 text-brand-blue-light" /> },
+                { title: 'Staff & Site Requirements', desc: 'Tell us about any vetting, access or site induction requirements before booking so we can confirm what can be provided.', icon: <ShieldCheck className="w-6 h-6 text-brand-blue-light" /> },
                 { title: 'Quality Assurance System', desc: 'Post-service checks and client feedback loops ensure consistent, high-quality results on every visit.', icon: <CheckCircle2 className="w-6 h-6 text-brand-blue-light" /> },
-                { title: 'Eco-Friendly Practices', desc: 'Environmentally responsible products that are safe for people, pets, and the planet — without compromising on results.', icon: <Leaf className="w-6 h-6 text-brand-blue-light" /> },
-                { title: 'COSHH & UK Compliant', desc: 'Full compliance with all UK health and safety requirements — protecting your staff, clients, and the public.', icon: <ShieldCheck className="w-6 h-6 text-brand-blue-light" /> },
+                { title: 'Product Choices Discussed', desc: 'Tell us about allergies, pets, surface types and preferred products so suitable options can be discussed.', icon: <Leaf className="w-6 h-6 text-brand-blue-light" /> },
+                { title: 'Site Safety Requirements', desc: 'Please share site rules, access restrictions and product handling requirements when requesting a quote.', icon: <ShieldCheck className="w-6 h-6 text-brand-blue-light" /> },
                 { title: 'Flexible Scheduling', desc: 'Evenings, weekends, one-off cleans or regular contracts. We accommodate urgent bookings wherever possible.', icon: <Clock className="w-6 h-6 text-brand-blue-light" /> }
               ].map((item, i) => (
                 <motion.div 
@@ -1029,7 +1030,7 @@ const Process = () => {
             {[
               { n: '1', t: 'Request a Quote', d: 'Contact us via phone, email, or WhatsApp. We\'ll provide a free, no-obligation quote promptly.' },
               { n: '2', t: 'Book Your Service', d: 'Choose your preferred date and time. We accommodate evenings, weekends, and urgent bookings.' },
-              { n: '3', t: 'We Deliver Excellence', d: 'Our trained, uniformed team arrives on time and executes your cleaning to the highest standard.' },
+              { n: '3', t: 'We Deliver Excellence', d: 'Our team carries out the tasks agreed in your booking.' },
               { n: '4', t: 'Quality Check', d: 'We conduct a post-service review and welcome your feedback to ensure complete satisfaction.' }
             ].map((step, i) => (
               <motion.div 
@@ -1068,7 +1069,7 @@ const Areas = () => {
           <span className="inline-block bg-brand-blue-pale text-brand-blue-bright text-base font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-6">Where We Operate</span>
           <h2 className="text-4xl font-bold mb-4">Our Service Areas</h2>
           <div className="divider mx-auto"></div>
-          <p className="text-brand-text-muted">Safai Services covers London and a growing network of surrounding cities and regions across the UK.</p>
+          <p className="text-brand-text-muted">Enquire about cleaning in the areas below. Availability depends on your postcode, service and preferred date.</p>
         </motion.div>
 
         <div className="grid grid-cols-1 min-[370px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -1316,7 +1317,7 @@ const BookingCalendar = ({
       {selectedDate && (
         <div className="animate-in fade-in slide-in-from-top-2 duration-300">
           <h4 className="text-base font-bold text-brand-blue-deep mb-3 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-brand-blue-mid" /> Available Times
+            <Clock className="w-4 h-4 text-brand-blue-mid" /> Preferred Times
           </h4>
           <div className="grid grid-cols-3 gap-3">
             {timeSlots.map(time => (
@@ -1532,6 +1533,7 @@ const ContactForm = () => {
             <label className="text-sm font-bold tracking-wider uppercase text-brand-text-muted flex items-center gap-2">
               <Calendar className="w-4 h-4 text-brand-blue-mid" /> Preferred Booking Date & Time (Optional)
             </label>
+            <p className="text-sm text-brand-text-muted">Your preferred date and time are a request. Our team will confirm availability.</p>
             <BookingCalendar 
               selectedDate={formData.date}
               onSelectDate={(date) => setFormData({...formData, date, time: ''})}
@@ -1569,6 +1571,7 @@ const ContactForm = () => {
 };
 
 const Contact = () => {
+  const [mapEnabled, setMapEnabled] = useState(false);
   return (
     <section id="contact" className="py-24 bg-white">
       <div className="container mx-auto px-6">
@@ -1640,7 +1643,7 @@ const Contact = () => {
                 </a>
               </div>
               <div className="w-full h-72 sm:h-80 relative bg-gray-100">
-                <iframe
+                {mapEnabled ? <iframe
                   title="Safai Cleaning Services Office Location - 128 City Road, London"
                   src="https://maps.google.com/maps?q=128+City+Road,+London+EC1V+2NX,+United+Kingdom&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
@@ -1650,7 +1653,10 @@ const Contact = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   className="absolute inset-0 w-full h-full"
-                ></iframe>
+                ></iframe> : <div className="h-full flex flex-col items-center justify-center gap-4 px-6 text-center">
+                  <p>Loading this map connects to Google Maps, which may use cookies and process device data.</p>
+                  <button type="button" className="px-5 py-3 bg-brand-blue-mid text-white rounded" onClick={() => setMapEnabled(true)}>Load Google Map</button>
+                </div>}
               </div>
             </div>
           </div>
@@ -1667,11 +1673,11 @@ const Contact = () => {
 const FAQ_ITEMS = [
   {
     question: "Are your cleaners fully vetted and insured?",
-    answer: "Yes, absolutely. Every member of our cleaning team undergoes strict DBS checks, background verification, and comprehensive training. Safai Services Ltd is also fully insured, giving you complete peace of mind."
+    answer: "Ask us for details of the insurance cover and staff checks relevant to your booking. We will confirm the available documentation before you agree the service."
   },
   {
     question: "Do I need to provide cleaning supplies and equipment?",
-    answer: "No, we bring everything needed to complete the job to our high standards. We use professional-grade, eco-friendly cleaning products and our own equipment. If you prefer us to use your specific products, just let us know!"
+    answer: "We will confirm which products and equipment are included in your quote. Tell us about allergies, pets, surface care instructions or preferred products before booking."
   },
   {
     question: "How do I book a cleaning service?",
@@ -1679,11 +1685,11 @@ const FAQ_ITEMS = [
   },
   {
     question: "What happens if I'm not satisfied with the clean?",
-    answer: "We pride ourselves on our 100% Satisfaction Guarantee. If you are unhappy with any aspect of our service, please let us know within 24 hours. We will return to re-clean the specific area at no additional cost."
+    answer: "Please contact us promptly with details of the issue. We will review it against the agreed cleaning scope and discuss the next steps with you."
   },
   {
     question: "Do you offer both one-off and regular cleaning contracts?",
-    answer: "Yes, we offer highly flexible scheduling. Whether you need a one-off deep clean, an end-of-tenancy clean, or a regular daily, weekly, or monthly contract for your home or office, we can tailor a package to suit your needs."
+    answer: "We accept enquiries for one-off and regular cleaning. Contact us with your postcode, service and preferred frequency so we can confirm availability."
   }
 ];
 
@@ -1829,24 +1835,13 @@ const Footer = () => {
               <li><Link to="/#contact" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><Calendar className="w-4 h-4" /> Get a Free Quote</Link></li>
               <li><a href="https://wa.me/447821541835?text=Hello%20Safai%20Cleaning%20Services%20%F0%9F%91%8B%2C%0A%0AMy%20name%20is%20%5BYour%20Name%5D%2C%20and%20I%20have%20a%20specific%20service%20inquiry%20regarding%3A%20%5BSpecific%20Service%20Inquiry%20-%20e.g.%20Domestic%20Cleaning%2C%20Commercial%20Cleaning%2C%20Deep%20Clean%5D.%0A%0ACould%20you%20please%20provide%20more%20information%20on%20availability%20and%20a%20quote%3F%0A%0AThank%20you!" target="_blank" rel="noopener noreferrer" className="text-white/40 hover:text-white/80 transition-colors text-base flex items-center gap-3"><MessageSquare className="w-4 h-4" /> WhatsApp Us</a></li>
             </ul>
-            <h5 className="text-brand-green-light text-base font-bold tracking-[0.2em] uppercase mb-4">Follow Us</h5>
-            <div className="flex gap-4">
-              <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white transition-all">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white transition-all">
-                <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white transition-all">
-                <Linkedin className="w-4 h-4" />
-              </a>
-            </div>
+
           </motion.div>
         </div>
 
         <div className="border-t border-white/5 py-8 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
           <div className="flex flex-col items-center md:items-start gap-2">
-            <p className="text-white/20 text-sm">© 2026 Safai Services Ltd. All rights reserved.</p>
+            <p className="text-white/20 text-sm">© {new Date().getFullYear()} Safai Services Ltd. All rights reserved.</p>
             <p className="text-white/20 text-xs">Website design by <span className="font-semibold text-white/30 hover:text-white/60 transition-colors cursor-pointer">Drams Solution</span></p>
           </div>
           <div className="flex gap-8">
@@ -1956,8 +1951,8 @@ const ServiceDetail = () => {
                       <ShieldCheck className="w-5 h-5 text-brand-green-light" />
                     </div>
                     <div>
-                      <div className="font-bold text-base">Fully Insured</div>
-                      <div className="text-sm text-blue-200">Comprehensive coverage</div>
+                      <div className="font-bold text-base">Scope agreed with you</div>
+                      <div className="text-sm text-blue-200">Discuss your requirements</div>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
@@ -1965,8 +1960,8 @@ const ServiceDetail = () => {
                       <Star className="w-5 h-5 text-yellow-400" />
                     </div>
                     <div>
-                      <div className="font-bold text-base">Top Rated</div>
-                      <div className="text-sm text-blue-200">500+ happy clients</div>
+                      <div className="font-bold text-base">Cleaning Support</div>
+                      <div className="text-sm text-blue-200">Request a tailored quote</div>
                     </div>
                   </div>
                 </div>
@@ -1992,7 +1987,7 @@ const HomePage = () => {
         <WhyUs />
         <Process />
         <Areas />
-        <Reviews />
+
         <About />
         
         {/* CTA Band */}
@@ -2007,13 +2002,13 @@ const HomePage = () => {
           >
             <span className="inline-block bg-white/10 text-brand-green-light text-base font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-6">Ready to Get Started?</span>
             <h2 className="text-white text-4xl font-bold mb-6">Book Your Free Quote Today</h2>
-            <p className="text-white/70 max-w-xl mx-auto mb-10 text-lg">No obligation. No hidden fees. Just exceptional cleaning delivered with care and professionalism.</p>
+            <p className="text-white/70 max-w-xl mx-auto mb-10 text-lg">Request a quote and confirm the included work, price and availability with our team.</p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href="#contact" className="bg-white text-brand-blue-mid hover:bg-brand-blue-pale px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 shadow-xl">
                 <Mail className="w-5 h-5" />
                 Request a Quote
               </a>
-              <a href="https://wa.me/447821541835?text=Hello%20%F0%9F%91%8B%0AWelcome%20to%20Safai%20Cleaning%20Services.%0A%0AThank%20you%20for%20contacting%20us!%20We%20specialize%20in%20professional%20cleaning%20services%20tailored%20to%20your%20needs.%0A%0A%F0%9F%93%85%20You%20can%20book%20a%20service%0A%F0%9F%92%AC%20Request%20a%20quote%0A%F0%9F%A7%B9%20Ask%20about%20our%20cleaning%20packages%0A%0AHow%20can%20we%20assist%20you%20today%3F" target="_blank" className="border border-white/30 hover:border-white text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 backdrop-blur-sm">
+              <a href="https://wa.me/447821541835?text=Hello%20%F0%9F%91%8B%0AWelcome%20to%20Safai%20Cleaning%20Services.%0A%0AThank%20you%20for%20contacting%20us!%20We%20specialize%20in%20professional%20cleaning%20services%20tailored%20to%20your%20needs.%0A%0A%F0%9F%93%85%20You%20can%20book%20a%20service%0A%F0%9F%92%AC%20Request%20a%20quote%0A%F0%9F%A7%B9%20Ask%20about%20our%20cleaning%20packages%0A%0AHow%20can%20we%20assist%20you%20today%3F" target="_blank" rel="noopener noreferrer" className="border border-white/30 hover:border-white text-white px-10 py-4 rounded font-bold uppercase tracking-widest text-base transition-all flex items-center gap-3 backdrop-blur-sm">
                 <MessageSquare className="w-5 h-5" />
                 WhatsApp Us Now
               </a>
@@ -2167,7 +2162,7 @@ const TermsOfService = () => {
           <h1 className="text-4xl font-bold text-brand-blue-deep mb-8">Terms of Service</h1>
           <div className="space-y-6 text-brand-text-muted leading-relaxed">
             <p className="text-base">Last updated: March 2026</p>
-            <p>Please read these terms of service ("terms", "terms of service") carefully before using the safaiservicesltd.co.uk website (the "service") operated by Safai Services Ltd ("us", 'we", "our").</p>
+            <p>Please read these terms of service ("terms", "terms of service") carefully before using the safaicleaningservices.co.uk website (the "service") operated by Safai Services Ltd ("us", 'we", "our").</p>
             
             <h2 className="text-2xl font-bold text-brand-blue-deep mt-8 mb-4">1. Conditions of Use</h2>
             <p>We will provide their services to you, which are subject to the conditions stated below in this document. Every time you visit this website, use its services or make a purchase, you accept the following conditions. This is why we urge you to read them carefully.</p>
@@ -2185,7 +2180,7 @@ const TermsOfService = () => {
             <p>By visiting this website, you agree that the laws of the United Kingdom, without regard to principles of conflict laws, will govern these terms of service, or any dispute of any sort that might come between Safai Services Ltd and you, or its business partners and associates.</p>
 
             <h2 className="text-2xl font-bold text-brand-blue-deep mt-8 mb-4">6. Disputes</h2>
-            <p>Any dispute related in any way to your visit to this website or to products you purchase from us shall be arbitrated by state or federal court in the United Kingdom and you consent to exclusive jurisdiction and venue of such courts.</p>
+            <p>Contact us to discuss a concern. These website terms do not limit your statutory consumer rights.</p>
           </div>
         </div>
       </main>
@@ -2203,7 +2198,7 @@ const CookiePolicy = () => {
           <h1 className="text-4xl font-bold text-brand-blue-deep mb-8">Cookie Policy</h1>
           <div className="space-y-6 text-brand-text-muted leading-relaxed">
             <p className="text-base">Last updated: March 2026</p>
-            <p>This Cookie Policy explains how Safai Services Ltd ("we", "us", and "our") uses cookies and similar technologies to recognize you when you visit our website at safaiservicesltd.co.uk ("Website"). It explains what these technologies are and why we use them, as well as your rights to control our use of them.</p>
+            <p>This Cookie Policy explains how Safai Services Ltd ("we", "us", and "our") uses cookies and similar technologies to recognize you when you visit our website at safaicleaningservices.co.uk ("Website"). It explains what these technologies are and why we use them, as well as your rights to control our use of them.</p>
             
             <h2 className="text-2xl font-bold text-brand-blue-deep mt-8 mb-4">1. What are cookies?</h2>
             <p>Cookies are small data files that are placed on your computer or mobile device when you visit a website. Cookies are widely used by website owners in order to make their websites work, or to work more efficiently, as well as to provide reporting information.</p>
@@ -2311,7 +2306,7 @@ const CookieBanner = () => {
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 p-4 md:p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] z-[100] flex flex-col md:flex-row items-center justify-between gap-4">
       <div className="text-sm md:text-base text-gray-600 max-w-4xl">
-        We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. Read our <Link to="/cookie-policy" className="text-brand-blue-mid underline hover:text-brand-blue-deep">Cookie Policy</Link> for more information.
+        This site stores your choice about this notice in your browser. The optional Google map loads when you select “Load Google Map”. Read our <Link to="/cookie-policy" className="text-brand-blue-mid underline hover:text-brand-blue-deep">Cookie Policy</Link> for more information.
       </div>
           <div className="flex items-center gap-3 shrink-0 w-full md:w-auto">
         <button 
@@ -2324,7 +2319,7 @@ const CookieBanner = () => {
           onClick={acceptCookies}
           className="flex-1 md:flex-none px-4 py-2 bg-brand-blue-mid text-white rounded-lg text-sm font-medium hover:bg-brand-blue-deep transition-colors"
         >
-          Accept All
+          Acknowledge
         </button>
       </div>
     </div>
