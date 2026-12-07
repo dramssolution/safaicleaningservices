@@ -88,6 +88,7 @@ interface WordPressData {
   enquiryUrl: string;
   services: WordPressService[];
   policies: Record<string, {title: string; html: string}>;
+  sitePages?: Record<string, {title: string; url: string}>;
 }
 
 const wpDataElement = document.getElementById('safai-wordpress-data');
@@ -1838,6 +1839,14 @@ const Footer = () => {
 
           </motion.div>
         </div>
+
+        {wordpress?.sitePages && (
+          <nav aria-label="Site pages" className="flex flex-wrap gap-x-6 gap-y-3 pb-6">
+            {Object.values(wordpress.sitePages).map(({title, url}) => (
+              <a key={url} href={url} className="text-sm text-white/70 hover:text-white">{title}</a>
+            ))}
+          </nav>
+        )}
 
         <div className="border-t border-white/5 py-8 flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
           <div className="flex flex-col items-center md:items-start gap-2">

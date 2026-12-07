@@ -91,5 +91,6 @@ function safai_frontend_data(): array
         'enquiryUrl' => rest_url('safai/v1/enquiries'),
         'services' => safai_frontend_services(),
         'policies' => $policies,
+        'sitePages' => safai_page_directory(),
     ];
 }

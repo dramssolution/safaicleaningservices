@@ -255,6 +255,11 @@ $enquiry = safai_import_group(safai_import_heading('Request a quote')
     . safai_import_paragraph('Registered office: ' . safai_import_link('https://maps.google.com/?q=128+City+Road+London+EC1V+2NX', '128 City Road, London, EC1V 2NX') . '.')
     . safai_import_block('shortcode', '[safai_enquiry]'), 'safai-section', 'contact');
 
+safai_import_page('about', 'About Safai Cleaning Services', $about . $steps);
+safai_import_page('coverage', 'Cleaning Service Areas', safai_import_paragraph('Tell us your postcode, preferred date and the type of cleaning you need so we can confirm availability.') . $areas);
+safai_import_page('faq', 'Cleaning FAQs', $faq);
+safai_import_page('contact', 'Contact Safai and Request a Quote', $enquiry);
+
 $home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
 $links = [];
 foreach ($service_links as $previous => $current) {
