@@ -1071,7 +1071,7 @@ const Areas = () => {
           <p className="text-brand-text-muted">Safai Services covers London and a growing network of surrounding cities and regions across the UK.</p>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 min-[370px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {AREAS.map((area, i) => (
             <motion.div 
               key={i} 
@@ -1079,14 +1079,14 @@ const Areas = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: Math.min(i * 0.05, 0.3) }}
-              className="bg-white border border-brand-blue-pale p-5 rounded flex items-center gap-4 hover:border-brand-blue-mid hover:bg-brand-blue-pale transition-all group"
+              className="bg-white border border-brand-blue-pale p-3 sm:p-5 rounded flex items-center gap-2 sm:gap-4 hover:border-brand-blue-mid hover:bg-brand-blue-pale transition-all group"
             >
-              <div className="w-10 h-10 shrink-0 bg-brand-blue-pale rounded-full flex items-center justify-center group-hover:bg-brand-blue-mid transition-colors">
+              <div className="w-7 h-7 sm:w-10 sm:h-10 shrink-0 bg-brand-blue-pale rounded-full flex items-center justify-center group-hover:bg-brand-blue-mid transition-colors">
                 <MapPin className="w-5 h-5 text-brand-blue-mid group-hover:text-white" />
               </div>
               <div>
               <div className="text-sm sm:text-base font-bold text-brand-text-dark">{area.name}</div>
-              <div className="text-xs sm:text-base text-brand-text-muted uppercase tracking-wider">{area.sub}</div>
+              <div className="text-xs sm:text-base text-brand-text-muted uppercase tracking-wider [overflow-wrap:anywhere]">{area.sub}</div>
               </div>
             </motion.div>
           ))}
@@ -1096,9 +1096,9 @@ const Areas = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: AREAS.length * 0.05 }}
-            className="bg-brand-blue-pale border border-brand-blue-mid border-dashed p-5 rounded flex items-center gap-4 hover:bg-brand-blue-mid/10 transition-colors"
+            className="bg-brand-blue-pale border border-brand-blue-mid border-dashed p-3 sm:p-5 rounded flex items-center gap-2 sm:gap-4 hover:bg-brand-blue-mid/10 transition-colors"
           >
-            <div className="w-10 h-10 shrink-0 bg-brand-blue-mid rounded-full flex items-center justify-center">
+            <div className="w-7 h-7 sm:w-10 sm:h-10 shrink-0 bg-brand-blue-mid rounded-full flex items-center justify-center">
               <Plus className="w-5 h-5 text-white" />
             </div>
             <div>
