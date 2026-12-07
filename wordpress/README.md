@@ -16,6 +16,18 @@ The theme preserves Safai's blue and sage palette. The import creates native Wor
 
 The importer expects `content.json` beside `import.php`. It can resume after a failed image download. Pages it has already imported keep their edits on subsequent runs. Use a permitted server account with write access to the WordPress uploads directory.
 
+## Live-site frontend
+
+Build the original Safai frontend from the repository root before deployment.
+
+```bash
+cd 'safai-services-ltd -final'
+npm ci
+npm run build -- --manifest --base ./ --outDir /absolute/path/to/wp-content/themes/safai/frontend
+```
+
+With the built frontend installed, WordPress uses it on the homepage, service-detail pages and policy pages. The original hero slider, navigation, reviews, booking calendar and calls to action run in the browser. The form submits to WordPress. Service titles, excerpts, body text, images and task lists are read from the WordPress service pages. Policy content and the header logo also come from WordPress. The block pages remain the server-rendered fallback when JavaScript is unavailable.
+
 ## Before publishing
 
 - Check the homepage, all nine service URLs, policy pages, image loading and mobile layout. Confirm the migrated policies reflect the WordPress installation before making it public.

@@ -46,3 +46,11 @@
     transform: rotate(180deg);
   }
 }
+
+@layer components {
+  main section[id] { scroll-margin-top: 5rem; }
+  .safai-policy p, .safai-policy ul, .safai-policy ol { margin-block: 1rem; }
+  .safai-policy h2 { font-size: 1.5rem; font-weight: 700; margin-block: 2rem 1rem; }
+  .safai-policy ul { list-style: disc; padding-inline-start: 1.5rem; }
+  .safai-policy ol { list-style: decimal; padding-inline-start: 1.5rem; }
+}

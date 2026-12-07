@@ -1,4 +1,26 @@
-<?php get_header(); ?>
+<?php
+$use_frontend = safai_uses_frontend();
+if ($use_frontend) :
+    ?>
+    <!doctype html>
+    <html <?php language_attributes(); ?>>
+    <head>
+        <meta charset="<?php bloginfo('charset'); ?>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <?php wp_head(); ?>
+    </head>
+    <body <?php body_class(); ?>>
+        <?php wp_body_open(); ?>
+        <script type="application/json" id="safai-wordpress-data"><?php
+            echo wp_json_encode(safai_frontend_data(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+        ?></script>
+        <div id="root"></div>
+        <div id="safai-wordpress-fallback">
+    <?php
+else :
+    get_header();
+endif;
+?>
 <main id="content" class="shell page-content">
     <?php if (have_posts()) : ?>
         <?php while (have_posts()) : the_post(); ?>
@@ -14,4 +36,11 @@
         <p><a href="<?php echo esc_url(home_url('/')); ?>">Back to the homepage</a></p>
     <?php endif; ?>
 </main>
-<?php get_footer(); ?>
+<?php if ($use_frontend) : ?>
+        </div>
+        <?php wp_footer(); ?>
+    </body>
+    </html>
+<?php else : ?>
+    <?php get_footer(); ?>
+<?php endif; ?>

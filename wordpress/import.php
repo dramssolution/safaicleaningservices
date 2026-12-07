@@ -195,6 +195,12 @@ foreach ($data['services'] as $order => $service) {
         . safai_import_heading('What’s included') . safai_import_list($service['tasks'])
         . safai_import_paragraph(safai_import_link($contact, 'Request a quote'));
     $id = safai_import_page($service['slug'], $title, $details, $services_page, $order);
+    if (get_post_field('post_excerpt', $id) === '') {
+        $update = wp_update_post(wp_slash(['ID' => $id, 'post_excerpt' => $service['description']]), true);
+        if (is_wp_error($update)) {
+            WP_CLI::error($update->get_error_message());
+        }
+    }
     $url = get_permalink($id);
     $service_links[home_url('/?page_id=' . $id)] = $url;
     $cards .= safai_import_group($image . safai_import_heading($title, 3) . safai_import_paragraph(esc_html($service['description']))
