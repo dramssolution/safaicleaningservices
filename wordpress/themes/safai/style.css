@@ -1,0 +1,75 @@
+/*
+Theme Name: Safai Services
+Description: Editable WordPress theme for Safai Services Ltd.
+Version: 1.0.0
+Requires at least: 6.6
+Requires PHP: 8.1
+Text Domain: safai
+*/
+:root {
+  --ink: #0d2247;
+  --body: #304661;
+  --blue: #1a3f7a;
+  --sage: #e8f4e8;
+  --canvas: #f4f8fc;
+  --border: #d6e6f7;
+  color: var(--body);
+  background: white;
+  font: 16px/1.65 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--blue); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #4387c7; outline-offset: 4px; }
+h1, h2, h3 { color: var(--ink); font-family: Georgia, serif; line-height: 1.12; }
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); margin: 0 0 1.2rem; }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); margin: 0 0 1rem; }
+h3 { font-size: 1.38rem; margin: 0 0 .65rem; }
+img { max-width: 100%; height: auto; }
+.shell { width: min(1200px, calc(100% - 2.5rem)); margin-inline: auto; }
+.skip-link { position: absolute; top: -10rem; z-index: 20; background: white; padding: 1rem; }
+.skip-link:focus { top: 0; }
+.site-header { border-bottom: 1px solid var(--border); }
+.site-header .shell, .site-footer .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding-block: 1.15rem; }
+.brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-weight: 750; text-decoration: none; }
+.brand img { width: auto; max-width: 7rem; max-height: 3.2rem; object-fit: contain; }
+.site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.2rem; list-style: none; margin: 0; padding: 0; }
+.site-nav a { font-weight: 650; text-decoration: none; }
+.site-nav a:hover, .site-nav .current-menu-item > a { text-decoration: underline; text-underline-offset: .3em; }
+.safai-button, .wp-block-button__link, .safai-form button { display: inline-block; border: 0; border-radius: .55rem; background: var(--blue); color: white; padding: .68rem 1.15rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.is-style-outline .wp-block-button__link { color: var(--blue); background: white; }
+.page-content { padding-block: clamp(2.8rem, 7vw, 6rem); }
+.page-content article > p, .page-content article > ul, .page-content article > ol { max-width: 74ch; }
+.safai-hero, .safai-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
+.safai-hero { padding: clamp(1.25rem, 4vw, 3.5rem); background: var(--canvas); border-radius: 1.25rem; }
+.safai-hero p { font-size: 1.17rem; max-width: 36rem; }
+.safai-hero img, .safai-split img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: .8rem; }
+.safai-section { margin-block-start: clamp(3rem, 7vw, 6rem); scroll-margin-top: 1.5rem; }
+.safai-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 1.2rem; margin-block: 1.5rem; }
+.safai-card { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--border); border-radius: .8rem; }
+.safai-card p { margin: 0 0 .8rem; }
+.safai-card p:last-child { margin: auto 0 0; }
+.safai-card figure { margin: 0 0 1rem; }
+.safai-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .5rem; }
+.safai-detail-image { max-width: 740px; margin-inline: 0; }
+.safai-detail-image img { display: block; width: 100%; max-height: 460px; object-fit: cover; border-radius: .8rem; }
+.safai-callout { padding: 1.6rem; background: var(--sage); border-radius: .8rem; }
+.safai-areas { columns: 3 12rem; }
+.safai-section details { border-bottom: 1px solid var(--border); padding-block: .85rem; }
+.safai-section summary { cursor: pointer; color: var(--ink); font-weight: 650; }
+.site-footer { background: var(--ink); color: white; }
+.site-footer p { margin: 0; }
+.site-footer a { color: white; }
+.safai-form { max-width: 53rem; display: grid; gap: 1rem; background: var(--canvas); border: 1px solid var(--border); padding: clamp(1rem, 4vw, 2rem); border-radius: .8rem; }
+.safai-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.safai-form label { display: block; font-weight: 650; }
+.safai-form input, .safai-form select, .safai-form textarea { width: 100%; font: inherit; color: var(--ink); background: white; padding: .55rem; border: 1px solid #839ab7; border-radius: .4rem; }
+.safai-form button { justify-self: start; }
+.safai-form button:disabled { opacity: .7; cursor: wait; }
+.safai-form-feedback { margin: 0; }
+.safai-form-trap { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+@media (max-width: 720px) {
+  .site-header .shell { gap: .6rem 1rem; }
+  .site-nav { order: 3; width: 100%; }
+  .safai-hero, .safai-split, .safai-form-grid { grid-template-columns: 1fr; }
+}

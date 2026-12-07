@@ -1,0 +1,250 @@
+{
+  "services": [
+    {
+      "slug": "home-deep-cleaning",
+      "title": "Home Deep Cleaning",
+      "description": "Thorough top-to-bottom residential cleaning covering every room, surface, and fixture for a refreshed, hygienic home.",
+      "longDescription": "Our comprehensive Home Deep Cleaning service is designed to rejuvenate your living space from top to bottom. We go beyond standard cleaning to tackle hidden dirt, grime, and allergens, ensuring a truly hygienic and refreshed environment. Perfect for spring cleaning, preparing for guests, or simply maintaining a pristine home.",
+      "image": "https://lh3.googleusercontent.com/d/1CdNqTU9BsZbyh5GMN5SQ0c2n4ZMzXwPs",
+      "tasks": [
+        "Dusting and wiping all surfaces, including skirting boards and door frames",
+        "Deep cleaning of kitchen appliances (oven, microwave, fridge exterior)",
+        "Sanitizing and descaling bathrooms (toilets, showers, baths, sinks)",
+        "Vacuuming and mopping all floors",
+        "Interior window cleaning and frame wiping",
+        "Cobweb removal from ceilings and corners"
+      ]
+    },
+    {
+      "slug": "office-workplace-cleaning",
+      "title": "Office & Workplace Cleaning",
+      "description": "Professional cleaning for offices, co-working spaces, and commercial premises — keeping your workplace productive and presentable.",
+      "longDescription": "A clean office is essential for employee productivity and creating a positive impression on clients. Our Office & Workplace Cleaning service provides reliable, discreet, and thorough cleaning tailored to your business hours and specific requirements. We ensure your commercial space is always welcoming and hygienic.",
+      "image": "https://lh3.googleusercontent.com/d/1XqG5ALpQW89PKe60NCiEShD6wLODrG69",
+      "tasks": [
+        "Emptying bins and replacing liners",
+        "Sanitizing desks, phones, and high-touch areas",
+        "Cleaning and restocking washrooms",
+        "Vacuuming carpets and mopping hard floors",
+        "Kitchen/breakroom cleaning (surfaces, sinks, microwaves)",
+        "Dusting monitors, keyboards, and office equipment"
+      ]
+    },
+    {
+      "slug": "end-of-tenancy-cleaning",
+      "title": "End-of-Tenancy Cleaning",
+      "description": "A detailed move-out clean for tenants, landlords and letting agents.",
+      "longDescription": "A full property clean before a tenancy ends, with attention to the kitchen, bathrooms, cupboards and floors. Tell us if your letting agent has a specific checklist.",
+      "image": "https://lh3.googleusercontent.com/d/16aPJRjwh3sKCPv0jLkCNDqzB60N9qCu6",
+      "tasks": [
+        "Deep cleaning of all kitchen appliances (including oven interior)",
+        "Intensive bathroom descaling and sanitization",
+        "Washing all painted surfaces (doors, skirting boards)",
+        "Inside window cleaning",
+        "Thorough vacuuming and hard floor washing",
+        "Cleaning inside all cupboards and wardrobes"
+      ]
+    },
+    {
+      "slug": "post-construction-clean",
+      "title": "Post-Construction Clean",
+      "description": "Specialist builders cleans after renovation or construction — removing dust, debris, and residue to leave your site spotless and ready.",
+      "longDescription": "After the builders leave, the real work begins. Our Post-Construction Clean removes the stubborn dust, paint splatters, and debris left behind after renovations or new builds. We transform your construction site into a pristine, ready-to-use space.",
+      "image": "https://lh3.googleusercontent.com/d/1v9BZ1jTJbaLdxmdvg_x6JVEv8JK4cPMa",
+      "tasks": [
+        "Removal of fine construction dust from all surfaces",
+        "Cleaning paint splatters and adhesive residue",
+        "Deep cleaning of all newly installed fixtures and fittings",
+        "Washing interior windows to remove plaster and dust",
+        "Vacuuming and mopping all floors to remove building residue",
+        "Wiping down walls and ceilings"
+      ]
+    },
+    {
+      "slug": "carpet-upholstery-cleaning",
+      "title": "Carpet & Upholstery Cleaning",
+      "description": "Deep extraction cleaning restores carpets, rugs, and upholstery — eliminating stains, allergens, and odours effectively.",
+      "longDescription": "Revitalize your soft furnishings with our professional Carpet & Upholstery Cleaning. Using advanced hot water extraction methods, we remove deep-seated dirt, stubborn stains, allergens, and odors, extending the life of your carpets and furniture while improving indoor air quality.",
+      "image": "https://lh3.googleusercontent.com/d/1l-BFQ9_7fFtk6lCZmg9CZlpipoYcDH70",
+      "tasks": [
+        "Pre-inspection and material identification",
+        "Thorough pre-vacuuming",
+        "Pre-treatment of spots and heavy traffic areas",
+        "Hot water extraction (steam cleaning)",
+        "Odor neutralization and deodorizing",
+        "Grooming of carpet pile for faster drying"
+      ]
+    },
+    {
+      "slug": "hotel-hospitality-cleaning",
+      "title": "Hotel & Hospitality Cleaning",
+      "description": "Consistent, discreet housekeeping and deep cleaning tailored to the exacting standards of the hospitality industry.",
+      "longDescription": "In the hospitality industry, cleanliness is paramount to guest satisfaction. Our Hotel & Hospitality Cleaning services provide reliable, high-standard housekeeping and deep cleaning solutions. We work discreetly and efficiently to ensure every room and public area meets the highest expectations.",
+      "image": "https://lh3.googleusercontent.com/d/1xFtKkdwDBBivj1Zw51Jl0hITi-bXoUG0",
+      "tasks": [
+        "Daily room turnover and bed making",
+        "Deep cleaning of en-suite bathrooms",
+        "Public area maintenance (lobbies, corridors, elevators)",
+        "Restaurant and dining area sanitization",
+        "Carpet care and hard floor maintenance",
+        "Restocking of guest amenities"
+      ]
+    },
+    {
+      "slug": "kitchen-bathroom-deep-clean",
+      "title": "Kitchen & Bathroom Deep Clean",
+      "description": "Targeted deep cleaning of kitchens and bathrooms — sanitising surfaces, appliances, grout, and hard-to-reach areas.",
+      "longDescription": "Kitchens and bathrooms are the most heavily used areas in any property and require specialized attention. Our targeted deep clean focuses on sanitizing, descaling, and degreasing these critical spaces, ensuring they are not just visually clean, but hygienically safe.",
+      "image": "https://lh3.googleusercontent.com/d/13yF-744n_G1kLw0jJp1YHSV8MKI22j1B",
+      "tasks": [
+        "Intensive degreasing of kitchen surfaces and extractor fans",
+        "Deep cleaning of oven, microwave, and fridge interiors",
+        "Descaling of shower heads, taps, and tiles",
+        "Grout cleaning and whitening",
+        "Sanitization of toilets, bidets, and sinks",
+        "Polishing of all chrome and glass fixtures"
+      ]
+    },
+    {
+      "slug": "move-in-move-out-cleaning",
+      "title": "Move-In / Move-Out Cleaning",
+      "description": "Starting fresh or handing back keys? Our move cleaning ensures properties are immaculate for new occupants or inspections.",
+      "longDescription": "Make your transition seamless with our Move-In / Move-Out Cleaning service. Whether you are preparing a new home for your family or ensuring a property is pristine for the next occupants, our thorough cleaning process covers every detail, providing peace of mind during a busy time.",
+      "image": "https://lh3.googleusercontent.com/d/1mI1TIPoGN34P4b2EeiOKAkSuK_UKMfeI",
+      "tasks": [
+        "Comprehensive cleaning of all rooms (empty property)",
+        "Inside and outside cleaning of all cabinets and drawers",
+        "Deep cleaning of kitchen appliances",
+        "Full bathroom sanitization and descaling",
+        "Washing of all woodwork (doors, frames, skirting)",
+        "Thorough vacuuming and mopping of all floors"
+      ]
+    },
+    {
+      "slug": "water-tank-cleaning",
+      "title": "Water Tank Cleaning",
+      "description": "Specialist water storage tank inspection, disinfection, and cleaning — fully compliant with UK water hygiene regulations.",
+      "longDescription": "Maintaining clean water storage is critical for health and safety compliance. Our specialist Water Tank Cleaning service provides thorough inspection, cleaning, and disinfection of water tanks, ensuring your water supply remains safe and compliant with all UK regulations.",
+      "image": "https://lh3.googleusercontent.com/d/1DLVv2nMfhxu9KElxbQMp8uLJ_QlRwxEX",
+      "tasks": [
+        "Full visual inspection and condition report",
+        "Draining and physical cleaning of tank interior",
+        "Removal of sludge, scale, and biofilm",
+        "Chemical disinfection (chlorination)",
+        "System flushing and water testing",
+        "Provision of compliance certification"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are your cleaners fully vetted and insured?",
+      "answer": "Yes, absolutely. Every member of our cleaning team undergoes strict DBS checks, background verification, and comprehensive training. Safai Services Ltd is also fully insured, giving you complete peace of mind."
+    },
+    {
+      "question": "Do I need to provide cleaning supplies and equipment?",
+      "answer": "No, we bring everything needed to complete the job to our high standards. We use professional-grade, eco-friendly cleaning products and our own equipment. If you prefer us to use your specific products, just let us know!"
+    },
+    {
+      "question": "How do I book a cleaning service?",
+      "answer": "Booking is simple! You can fill out the contact form on our website, call us directly, or send us an email. We'll discuss your specific requirements, provide a free quote, and schedule a time that works best for you."
+    },
+    {
+      "question": "What happens if I'm not satisfied with the clean?",
+      "answer": "We pride ourselves on our 100% Satisfaction Guarantee. If you are unhappy with any aspect of our service, please let us know within 24 hours. We will return to re-clean the specific area at no additional cost."
+    },
+    {
+      "question": "Do you offer both one-off and regular cleaning contracts?",
+      "answer": "Yes, we offer highly flexible scheduling. Whether you need a one-off deep clean, an end-of-tenancy clean, or a regular daily, weekly, or monthly contract for your home or office, we can tailor a package to suit your needs."
+    }
+  ],
+  "areas": [
+    [
+      "London",
+      "All Boroughs"
+    ],
+    [
+      "Luton",
+      "Bedfordshire"
+    ],
+    [
+      "Bedford",
+      "Bedfordshire"
+    ],
+    [
+      "Milton Keynes",
+      "Buckinghamshire"
+    ],
+    [
+      "Northampton",
+      "Northamptonshire"
+    ],
+    [
+      "Coventry",
+      "West Midlands"
+    ],
+    [
+      "Birmingham",
+      "West Midlands"
+    ],
+    [
+      "Kettering",
+      "Northamptonshire"
+    ],
+    [
+      "Towcester",
+      "Northamptonshire"
+    ]
+  ],
+  "legal": {
+    "privacy-policy": {
+      "title": "Privacy Policy",
+      "html": "<p>Last updated: March 2026</p>\n            <p>Safai Services Ltd (\"we\", \"our\", or \"us\") respects your privacy and is committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website and tell you about your privacy rights and how the law protects you.</p>\n            \n            <h2>1. Information We Collect</h2>\n            <p>We may collect, use, store and transfer different kinds of personal data about you which we have grouped together as follows:</p>\n            <ul>\n              <li><strong>Identity Data</strong> includes first name, last name, username or similar identifier.</li>\n              <li><strong>Contact Data</strong> includes billing address, delivery address, email address and telephone numbers.</li>\n              <li><strong>Technical Data</strong> includes internet protocol (IP) address, your login data, browser type and version, time zone setting and location, browser plug-in types and versions, operating system and platform, and other technology on the devices you use to access this website.</li>\n              <li><strong>Usage Data</strong> includes information about how you use our website, products and services.</li>\n            </ul>\n\n            <h2>2. How We Use Your Information</h2>\n            <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>\n            <ul>\n              <li>Where we need to perform the contract we are about to enter into or have entered into with you.</li>\n              <li>Where it is necessary for our legitimate interests (or those of a third party) and your interests and fundamental rights do not override those interests.</li>\n              <li>Where we need to comply with a legal obligation.</li>\n            </ul>\n\n            <h2>3. Data Security</h2>\n            <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorised way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know.</p>\n\n            <h2>4. Your Legal Rights</h2>\n            <p>Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to request access, correction, erasure, restriction, transfer, to object to processing, to portability of data and (where the lawful ground of processing is consent) to withdraw consent.</p>\n\n            <h2>5. Contact Us</h2>\n            <p>If you have any questions about this privacy policy or our privacy practices, please contact us at:</p>\n            <ul>\n              <li>Email: info@safaicleaningservices.co.uk</li>\n              <li>Phone: 07821541835</li>\n              <li>Address: 128 City Road, London, EC1V 2NX</li>\n            </ul>"
+    },
+    "terms-of-service": {
+      "title": "Terms of Service",
+      "html": "<p>Last updated: March 2026</p>\n            <p>Please read these terms of service (\"terms\", \"terms of service\") carefully before using the safaicleaningservices.co.uk website (the \"service\") operated by Safai Services Ltd (\"us\", 'we\", \"our\").</p>\n            \n            <h2>1. Conditions of Use</h2>\n            <p>We will provide their services to you, which are subject to the conditions stated below in this document. Every time you visit this website, use its services or make a purchase, you accept the following conditions. This is why we urge you to read them carefully.</p>\n\n            <h2>2. Privacy Policy</h2>\n            <p>Before you continue using our website we advise you to read our privacy policy regarding our user data collection. It will help you better understand our practices.</p>\n\n            <h2>3. Copyright</h2>\n            <p>Content published on this website (digital downloads, images, texts, graphics, logos) is the property of Safai Services Ltd and/or its content creators and protected by international copyright laws. The entire compilation of the content found on this website is the exclusive property of Safai Services Ltd.</p>\n\n            <h2>4. Communications</h2>\n            <p>The entire communication with us is electronic. Every time you send us an email or visit our website, you are going to be communicating with us. You hereby consent to receive communications from us. If you subscribe to the news on our website, you are going to receive regular emails from us. We will continue to communicate with you by posting news and notices on our website and by sending you emails.</p>\n\n            <h2>5. Applicable Law</h2>\n            <p>By visiting this website, you agree that the laws of the United Kingdom, without regard to principles of conflict laws, will govern these terms of service, or any dispute of any sort that might come between Safai Services Ltd and you, or its business partners and associates.</p>\n\n            <h2>6. Disputes</h2>\n            <p>Any dispute related in any way to your visit to this website or to products you purchase from us shall be arbitrated by state or federal court in the United Kingdom and you consent to exclusive jurisdiction and venue of such courts.</p>"
+    },
+    "cookie-policy": {
+      "title": "Cookie Policy",
+      "html": "<p>Last updated: March 2026</p>\n            <p>This Cookie Policy explains how Safai Services Ltd (\"we\", \"us\", and \"our\") uses cookies and similar technologies to recognize you when you visit our website at safaicleaningservices.co.uk (\"Website\"). It explains what these technologies are and why we use them, as well as your rights to control our use of them.</p>\n            \n            <h2>1. What are cookies?</h2>\n            <p>Cookies are small data files that are placed on your computer or mobile device when you visit a website. Cookies are widely used by website owners in order to make their websites work, or to work more efficiently, as well as to provide reporting information.</p>\n\n            <h2>2. Why do we use cookies?</h2>\n            <p>We use first and third-party cookies for several reasons. Some cookies are required for technical reasons in order for our Website to operate, and we refer to these as \"essential\" or \"strictly necessary\" cookies. Other cookies also enable us to track and target the interests of our users to enhance the experience on our Online Properties. Third parties serve cookies through our Website for advertising, analytics and other purposes.</p>\n\n            <h2>3. Types of cookies we use</h2>\n            <ul>\n              <li><strong>Essential website cookies:</strong> These cookies are strictly necessary to provide you with services available through our Website and to use some of its features, such as access to secure areas.</li>\n              <li><strong>Performance and functionality cookies:</strong> These cookies are used to enhance the performance and functionality of our Website but are non-essential to their use. However, without these cookies, certain functionality (like videos) may become unavailable.</li>\n              <li><strong>Analytics and customization cookies:</strong> These cookies collect information that is used either in aggregate form to help us understand how our Website is being used or how effective our marketing campaigns are, or to help us customize our Website for you.</li>\n            </ul>\n\n            <h2>4. How can I control cookies?</h2>\n            <p>You have the right to decide whether to accept or reject cookies. You can exercise your cookie rights by setting your preferences in the Cookie Consent Manager. The Cookie Consent Manager allows you to select which categories of cookies you accept or reject. Essential cookies cannot be rejected as they are strictly necessary to provide you with services.</p>\n            <p>You can also set or amend your web browser controls to accept or refuse cookies. If you choose to reject cookies, you may still use our website though your access to some functionality and areas of our website may be restricted.</p>"
+    }
+  },
+  "assets": {
+    "logo": "https://lh3.googleusercontent.com/d/1oqrH_J7XjUrjcAS70wnbBB0Mt4dqjQSO",
+    "hero": "https://lh3.googleusercontent.com/d/1JzkcmkYfrav758Zb7qcaKX0zFLM0dKXY",
+    "about": "https://lh3.googleusercontent.com/d/105APTPaityZSkkyGADmtqzyuLoWxNf_Q"
+  },
+  "reviews": [
+    {
+      "name": "James Mitchell",
+      "role": "Operations Manager · London EC1",
+      "text": "Safai Services transformed our office. The team arrived promptly, worked efficiently, and left everything spotless. Our staff noticed the difference immediately. Highly recommended."
+    },
+    {
+      "name": "Sarah Rahman",
+      "role": "Residential Client · North London",
+      "text": "Booked an end-of-tenancy clean and got my full deposit back without a single issue. The attention to detail was exceptional — even the oven and grout were immaculate. Will use again."
+    },
+    {
+      "name": "David Patel",
+      "role": "Hotel Manager · Central London",
+      "text": "We use Safai for our hotel housekeeping on an ongoing basis. The consistency and professionalism are outstanding. Our guest review scores have improved noticeably since switching."
+    },
+    {
+      "name": "Aisha Malik",
+      "role": "Clinic Manager · Harley Street",
+      "text": "Medical-grade cleaning requires specific protocols, and Safai Services has exceeded our expectations. Their staff is well-trained, disciplined, and very professional."
+    },
+    {
+      "name": "Robert Finch",
+      "role": "Property Developer · Milton Keynes",
+      "text": "Their after-builders cleaning service is brilliant. They managed to clear all the dust and debris from our multi-unit project in record time. Professional and reliable."
+    },
+    {
+      "name": "Elena Sokolova",
+      "role": "Restaurant Owner · Birmingham",
+      "text": "Hygiene is everything in a kitchen. Safai deep cleans our ventilation and prep areas monthly. They are thorough, reliable and understand the industry standards very well."
+    }
+  ]
+}
