@@ -89,6 +89,38 @@ function safai_import_image(string $url, string $alt, string $class = ''): strin
     return safai_import_block('image', '<figure class="' . esc_attr(trim('wp-block-image size-large ' . $class)) . '"><img src="' . esc_url($src) . '" alt="' . esc_attr($alt) . '" class="wp-image-' . (int) $id . '"/></figure>', $attrs);
 }
 
+function safai_import_brand_asset(string $filename, string $title): int
+{
+    $matches = get_posts([
+        'post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => 1,
+        'meta_key' => '_safai_brand_asset', 'meta_value' => $filename, 'fields' => 'ids',
+    ]);
+    if ($matches) {
+        return (int) $matches[0];
+    }
+
+    $source = __DIR__ . '/branding/' . $filename;
+    $temp = wp_tempnam($filename);
+    if (!$temp || !copy($source, $temp)) {
+        if ($temp) {
+            unlink($temp);
+        }
+        WP_CLI::error('Could not read the Safai brand asset ' . $filename . '.');
+    }
+
+    $id = media_handle_sideload(['name' => $filename, 'tmp_name' => $temp], 0, $title);
+    if (is_wp_error($id)) {
+        if (is_file($temp)) {
+            unlink($temp);
+        }
+        WP_CLI::error('Could not import ' . $filename . ': ' . $id->get_error_message());
+    }
+
+    update_post_meta($id, '_safai_brand_asset', $filename);
+    update_post_meta($id, '_wp_attachment_image_alt', $title);
+    return $id;
+}
+
 function safai_import_page(string $slug, string $title, string $content, int $parent = 0, int $order = 0, string $status = 'publish'): int
 {
     $parent_path = $parent ? get_page_uri($parent) . '/' : '';
@@ -174,7 +206,7 @@ if (get_post_field('post_content', $services_page) === '') {
 
 $hero = safai_import_group(
     safai_import_group(safai_import_heading('Professional cleaning for homes and businesses', 1)
-        . safai_import_paragraph('Safai Services Ltd provides one-off and regular cleaning across London and surrounding regions.')
+        . safai_import_paragraph('Safai Cleaning Services Ltd provides one-off and regular cleaning across London and surrounding regions.')
         . safai_import_block('buttons', '<div class="wp-block-buttons">' .
             safai_import_block('button', '<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="#contact">Get a free quote</a></div>')
             . safai_import_block('button', '<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="tel:+447821541835">Call 07821 541835</a></div>', ['className' => 'is-style-outline']) . '</div>'))
@@ -183,7 +215,7 @@ $hero = safai_import_group(
 );
 
 $about = safai_import_group(
-    safai_import_group(safai_import_heading('About Safai Services Ltd')
+    safai_import_group(safai_import_heading('About Safai Cleaning Services Ltd')
         . safai_import_paragraph('We clean homes, offices, hotels and properties after construction. Tell us what you need and we’ll agree a cleaning plan that fits your property and schedule.')
         . safai_import_paragraph('Registered in the UK. Company number 16791702.'))
     . safai_import_image($data['assets']['about'], 'Professional cleaner working in a kitchen'),
@@ -213,7 +245,7 @@ $enquiry = safai_import_group(safai_import_heading('Request a quote')
     . safai_import_paragraph('Registered office: ' . safai_import_link('https://maps.google.com/?q=128+City+Road+London+EC1V+2NX', '128 City Road, London, EC1V 2NX') . '.')
     . safai_import_block('shortcode', '[safai_enquiry]'), 'safai-section', 'contact');
 
-$home = safai_import_page('home', 'Safai Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
+$home = safai_import_page('home', 'Safai Cleaning Services Ltd', $hero . $services . $about . $steps . $areas . $faq . $enquiry);
 $policies = [];
 foreach ($data['legal'] as $slug => $policy) {
     preg_match_all('~<(h2|p|ul)>(.*?)</\\1>~s', $policy['html'], $blocks, PREG_SET_ORDER);
@@ -247,10 +279,12 @@ set_theme_mod('nav_menu_locations', [
     ]),
     'footer' => safai_import_menu('Safai policies', $policies),
 ]);
-if (!get_theme_mod('custom_logo')) {
-    $logo = safai_import_image($data['assets']['logo'], 'Safai logo');
-    preg_match('/wp-image-(\d+)/', $logo, $logo_id);
-    set_theme_mod('custom_logo', (int) $logo_id[1]);
+$logo = (int) get_theme_mod('custom_logo');
+if (!$logo || get_post_meta($logo, '_source_url', true) === $data['assets']['logo']) {
+    set_theme_mod('custom_logo', safai_import_brand_asset('safai-website-header.webp', 'Safai Cleaning Services Ltd'));
+}
+if (!get_option('site_icon')) {
+    update_option('site_icon', safai_import_brand_asset('safai-wordpress-site-icon.png', 'Safai site icon'));
 }
 flush_rewrite_rules(false);
 WP_CLI::success('Imported the Safai pages, service routes, images and menus.');

@@ -14,9 +14,10 @@
             <?php
             $logo = (int) get_theme_mod('custom_logo');
             if ($logo) {
-                echo wp_get_attachment_image($logo, 'medium', false, ['alt' => '']);
+                echo wp_get_attachment_image($logo, 'medium', false, ['alt' => get_bloginfo('name')]);
+            } else {
+                bloginfo('name');
             }
-            bloginfo('name');
             ?>
         </a>
         <nav class="site-nav" aria-label="Main navigation">

@@ -1,6 +1,6 @@
 # Safai WordPress migration
 
-The theme preserves Safai's blue and sage palette. The import creates native WordPress pages and blocks for the homepage, service pages, FAQs, and policies. Existing service slugs are kept under `/services/`. Source images are copied into the Media Library. The six existing testimonials are imported as an unpublished draft for review.
+The theme preserves Safai's blue and sage palette. The import creates native WordPress pages and blocks for the homepage, service pages, FAQs, and policies. Existing service slugs are kept under `/services/`. Source images, the transparent Safai header logo and the 512 × 512 site icon are copied into the Media Library. The six existing testimonials are imported as an unpublished draft for review.
 
 ## Staging setup
 

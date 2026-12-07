@@ -1,7 +1,7 @@
 /*
 Theme Name: Safai Services
 Description: Editable WordPress theme for Safai Services Ltd.
-Version: 1.0.0
+Version: 1.1.0
 Requires at least: 6.6
 Requires PHP: 8.1
 Text Domain: safai
@@ -32,7 +32,7 @@ img { max-width: 100%; height: auto; }
 .site-header { border-bottom: 1px solid var(--border); }
 .site-header .shell, .site-footer .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding-block: 1.15rem; }
 .brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-weight: 750; text-decoration: none; }
-.brand img { width: auto; max-width: 7rem; max-height: 3.2rem; object-fit: contain; }
+.brand img { display: block; width: clamp(9rem, 19vw, 13rem); height: auto; }
 .site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.2rem; list-style: none; margin: 0; padding: 0; }
 .site-nav a { font-weight: 650; text-decoration: none; }
 .site-nav a:hover, .site-nav .current-menu-item > a { text-decoration: underline; text-underline-offset: .3em; }

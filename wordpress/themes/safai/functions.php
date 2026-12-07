@@ -18,6 +18,6 @@ add_action('wp_enqueue_scripts', function () {
 
 add_action('wp_head', function () {
     if (is_front_page() && !defined('WPSEO_VERSION') && !defined('RANK_MATH_VERSION')) {
-        echo '<meta name="description" content="Professional residential and commercial cleaning in London, Bedfordshire, the Midlands and surrounding areas. Request a quote from Safai Services Ltd.">' . "\n";
+        echo '<meta name="description" content="Professional residential and commercial cleaning in London, Bedfordshire, the Midlands and surrounding areas. Request a quote from Safai Cleaning Services Ltd.">' . "\n";
     }
 });
