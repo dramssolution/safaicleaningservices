@@ -20,9 +20,16 @@
             }
             ?>
         </a>
-        <nav class="site-nav" aria-label="Main navigation">
+        <nav class="site-nav safai-desktop-nav" aria-label="Main navigation">
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'depth' => 1]); ?>
         </nav>
-        <a class="safai-button" href="<?php echo esc_url(home_url('/contact/')); ?>">Get a quote</a>
+        <a class="safai-button safai-header-quote" href="<?php echo esc_url(home_url('/contact/')); ?>">Free quote</a>
+        <details class="safai-mobile-nav">
+            <summary>Menu</summary>
+            <nav class="site-nav" aria-label="Mobile navigation">
+                <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'depth' => 1]); ?>
+                <a class="safai-mobile-quote" href="<?php echo esc_url(home_url('/contact/')); ?>">Get a free quote</a>
+            </nav>
+        </details>
     </div>
 </header>
